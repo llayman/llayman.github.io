@@ -7,7 +7,7 @@ sources:
   - _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md
 companions: []
 after: []
-refined: false
+refined: true
 risk: medium
 ---
 
@@ -20,6 +20,12 @@ Every pull request into `astro-rebuild`, and later into `main`, runs `astro chec
 ## Outcome
 
 An agent edit that breaks a page, a link, a data file, or accessibility fails its pull request instead of going live.
+
+## Requirements
+
+- R1 (parent R2; decision record Follow-up 3): pull requests into `astro-rebuild` and `main` run `astro check`, the build, a link check of the built site, and axe through Playwright on every built page in light and dark themes. Any failure fails the run.
+- R2 (parent R2): GitHub blocks merging a pull request whose checks fail.
+- R3 (parent R2): the checks find pages from the build output, so a page added later is checked without editing the workflow.
 
 ## Done when
 

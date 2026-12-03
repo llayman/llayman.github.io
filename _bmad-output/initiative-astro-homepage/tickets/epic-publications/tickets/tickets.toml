@@ -1,0 +1,64 @@
+# Stories of epic-publications, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Astro build serves every existing file byte for byte and saves the old-address map"
+description = "On a new astro-rebuild branch, an Astro project serves the 57 quiz files and resume.pdf at their old addresses with unchanged checksums, after the old-address map is saved and the bib's duplicates and wrong DOI are fixed; story 2 builds on this project and the cleaned bib. Lucas checks the map's mismatched names by hand."
+verify = "Run shasum -a 256 over static/glu-life-quiz/* and static/uploads/resume.pdf on main and over the same files in the build output: all 58 match. git ls-files public lists exactly those 58 files, .gitignore lists dist/, the map lists 73 folders each resolving to a key in publications.bib, and AGENTS.md protects the addresses, drops the hugo and leave-public rules, and names astro-rebuild as the PR target."
+covers = ["R6", "R7", "R8", "R9"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+references = [
+  "architecture — _bmad-output/decision-record-astro-rebuild/decision-record-astro-rebuild.md, Follow-ups 1, 2, 6",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#addresses-that-already-exist",
+]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Visitors read every paper on the Publications page in the Bench shell"
+description = "/publications/ lists every record from story 1's cleaned publications.bib in the Bench page shell, with links, abstracts, and the .bib download, all working without script; story 3 adds its tools to this list. Placeholder pages at / and /courses/ make the top bar's links resolve."
+verify = "Add a test entry to publications.bib on a branch and build: it appears, and the count and year range update. With script off, every record appears newest first with the record-to-entry rules applied and /publications/#Layman2025 lands on its entry. With script on, the theme button switches light and dark, and the shell matches DESIGN.md in both themes at 1280px and 320px."
+covers = ["R1", "R4", "R5"] # R4 part: the list, links, abstracts and download work without script; story 3 hides its own controls
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+references = [
+  "design — _bmad-output/design-direction-academic-homepage/DESIGN.md",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#publications",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#publication-record-to-entry",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#component-patterns",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#accessibility-floor",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#responsive--platform",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#state-patterns",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#voice-and-tone",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#findability-and-page-metadata",
+  "design — _bmad-output/design-direction-academic-homepage/mockups/bench-3-publications.html",
+]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Researchers search, filter, and copy BibTeX on the Publications page"
+description = "Live search, type chips, the status line, the empty-search box, and Copy BibTeX work on the full list from story 2, and disappear cleanly when script is off."
+verify = "Type a co-author's name: the list narrows and the status line updates. Pick the Journal chip: only journal articles remain, and the chip totals do not change. A nonsense query shows the empty box, and Clear search restores the list with focus in the field. Copy BibTeX pastes the record exactly as in publications.bib; with clipboard permission denied in the browser's site settings it reads Copy failed and shows the record. With script off, none of these controls appear."
+covers = ["R2", "R3", "R4"] # R4 part: search, chips, count text and Copy BibTeX are hidden without script
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+references = [
+  "design — _bmad-output/design-direction-academic-homepage/DESIGN.md",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#component-patterns",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#state-patterns",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#voice-and-tone",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#publications",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#interaction-primitives",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#accessibility-floor",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#copy-voice-and-conversion",
+  "design — _bmad-output/design-direction-academic-homepage/mockups/bench-3-publications.html",
+]

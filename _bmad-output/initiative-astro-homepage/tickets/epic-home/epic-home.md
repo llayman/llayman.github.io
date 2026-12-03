@@ -7,7 +7,7 @@ sources:
   - _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md
 companions: []
 after: []
-refined: false
+refined: true
 risk: low
 ---
 
@@ -20,6 +20,14 @@ risk: low
 ## Outcome
 
 A current student finds office hours, the room, and their Canvas page in one scroll. Any visitor learns what Lucas studies and can email him.
+
+## Requirements
+
+- R1 (parent R4; EXPERIENCE Home): the hero holds the label line, the name as H1, the research sentence, and contact buttons: Email (primary, opening a message to `laymanl@uncw.edu`), Google Scholar, GitHub, ORCID, LinkedIn, CV (PDF).
+- R2 (parent R4; EXPERIENCE Home, Component Patterns): the profile panel shows the portrait, office hours, and rows for Role, Dept, Office (CG 2045, then the mailing address), Email, and Also, from a schema-checked profile collection. A row with no value is left out.
+- R3 (parent R4; EXPERIENCE Home, State Patterns): "Courses this term" shows the term label and each current course with its Canvas link from epic-courses' data, or "No courses this term." when there are none, and ends with "All courses".
+- R4 (parent R4; EXPERIENCE Home): "Selected publications" shows the three entries named by a key list in site data, newest first, in epic-publications' entry style without type tag or abstract, ending with a computed "All N publications". A key missing from the bib fails the build.
+- R5 (parent R4; page plan Findability): the page carries the page plan's title and description, reads nothing from `data/authors/` or `assets/media/`, and passes the PR checks.
 
 ## Done when
 

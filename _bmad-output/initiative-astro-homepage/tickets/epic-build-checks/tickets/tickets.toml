@@ -1,0 +1,17 @@
+# Stories of epic-build-checks, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Pull requests fail when a type, link, or accessibility check breaks"
+description = "Every pull request into astro-rebuild or main runs astro check, the build, a link check, and axe in both themes on every built page, and GitHub blocks a failing one. Lucas makes the check required in GitHub's settings."
+verify = "Open three throwaway PRs into astro-rebuild, one with a type error, one with a dead internal link, one with low-contrast text in dark theme only: each fails and its merge button is blocked; a clean PR passes."
+covers = ["R1", "R2", "R3"]
+after = ["1.2"]
+hitl = true
+risk = "medium"
+refine = true
+references = [
+  "architecture — _bmad-output/decision-record-astro-rebuild/decision-record-astro-rebuild.md, Follow-up 3 and Confirmation",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#accessibility-floor",
+]

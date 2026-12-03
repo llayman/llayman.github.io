@@ -7,7 +7,7 @@ sources:
   - _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md
 companions: []
 after: []
-refined: false
+refined: true
 risk: low
 ---
 
@@ -20,6 +20,13 @@ risk: low
 ## Outcome
 
 A student sees what each course covers and requires, and finds this term's Canvas page in one step.
+
+## Requirements
+
+- R1 (parent R3; decision record Decision): course data is a YAML content collection checked by Zod (code, title, catalogue description, credit hours, prerequisites, optional Canvas address, optional screenshots with alt text), and the current term is in site data. A missing field or mistyped term fails `astro check` or the build, naming the file and field.
+- R2 (parent R3; EXPERIENCE Courses; page plan Phase 1 content): `/courses/` shows the current semester's courses under "Fall 2026 courses" and the rest under "Previous courses", SENG then CSC in numeric order, each heading holding code and title, each anchored by its code. Only current-semester entries carry "Open in Canvas". With no current-semester courses, that group is left out.
+- R3 (parent R3; EXPERIENCE State Patterns): a course's screenshot strip shows only when it has images.
+- R4 (parent R3; page plan Findability): the page carries the page plan's title and description and passes the PR checks.
 
 ## Done when
 

@@ -101,4 +101,5 @@ Students, researchers, and other visitors find what they came for on the page th
 - Decision (2026-12-03, Lucas): stories merge into an `astro-rebuild` branch made from `main`, and epic-old-addresses merges that branch into `main` in the one cutover PR.
 - Decision (2026-12-03, Lucas): epic-publications ships placeholder pages at `/` and `/courses/` so the link check passes from the start. Epics courses and home replace them.
 - Decision (2026-12-03, Lucas): structured data is in phase 1. The existing pages carry labels that tell search engines this is a person and these are scholarly articles. No new pages are added. Owner: epic-old-addresses.
+- Decision (2026-12-03, Lucas): keep the process light. All eight stories and their criteria were drafted in one pass without per-story review, and Lucas iterates on them as the work goes.
 - Parked: the six-month review (about 2027-06, decision record Confirmation) measures after cutover and sits outside this initiative.

@@ -1,0 +1,21 @@
+# Stories of epic-courses, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Students see every course taught on the Courses page"
+description = "/courses/ replaces its placeholder with all eleven courses from schema-checked course data, Fall 2026 first with Canvas links; epic-home reuses the course data and current term."
+verify = "Open /courses/: eleven courses in two groups in the page plan's order, Canvas links only on SENG 401, 458 and 459; delete a course's title on a branch and CI fails naming the file and field."
+covers = ["R1", "R2", "R3", "R4"]
+after = ["1.2", "2.1"]
+hitl = false
+risk = "low"
+refine = true
+references = [
+  "design — _bmad-output/design-direction-academic-homepage/DESIGN.md",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#courses",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#state-patterns",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#phase-1-content",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#findability-and-page-metadata",
+  "design — _bmad-output/design-direction-academic-homepage/mockups/bench-3-courses.html",
+]

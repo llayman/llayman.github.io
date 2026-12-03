@@ -7,7 +7,7 @@ sources:
   - _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md
 companions: []
 after: []
-refined: false
+refined: true
 risk: high
 ---
 
@@ -20,6 +20,16 @@ The 73 old `/publications/<slug>/` addresses become static redirect pages, gener
 ## Outcome
 
 Every link to the old site, including the external links to the quiz images, still lands on the right content after the switch, and the Astro site is live.
+
+## Requirements
+
+- R1 (parent R5; decision record Decision): each of the 73 old `/publications/<slug>/` addresses is a static page, generated from the old-address map, that forwards to `/publications/#<key>` without a click and shows a fallback link.
+- R2 (parent R5; EXPERIENCE Not found): `/404.html` follows EXPERIENCE.md, and the retired listing pages and feed reach it.
+- R3 (parent R5; decision record Confirmation): the PR link check proves every old address in the page plan's table, including the 73 redirects landing on an existing anchor, the 57 quiz files, and `resume.pdf`.
+- R4 (initiative Boundaries, touch points; initiative Decision on structured data): the site has `sitemap.xml`, `robots.txt`, canonical addresses, and structured data for Lucas as a person and for each publication as a scholarly article.
+- R5 (parent R6; decision record Follow-up 5): the official Astro action deploys from `main`, and the Hugo files, workflows, and scripts listed in decision record Follow-up 5, plus `scripts/migrate_pubs.py` and the Tailwind, Pagefind, and Preact packages, are gone.
+- R6 (parent R6; decision record Follow-up 4): AGENTS.md and README.md describe how to run, verify, and edit the Astro site.
+- R7 (parent R6; C7): one PR merges `astro-rebuild` into `main`, and the live site passes the initiative's Done when checks.
 
 ## Done when
 

@@ -5,9 +5,14 @@ parent: initiative-astro-homepage
 covers: [R1, R5]
 sources:
   - _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md
-companions: []
+companions:
+  - _bmad-output/design-direction-academic-homepage/DESIGN.md
+  - _bmad-output/website-design-academic-homepage/EXPERIENCE.md
+  - _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md
+  - _bmad-output/design-direction-academic-homepage/mockups/bench-3-publications.html
+  - _bmad-output/decision-record-astro-rebuild/decision-record-astro-rebuild.md
 after: []
-refined: false
+refined: true
 risk: medium
 ---
 
@@ -20,6 +25,24 @@ The first Astro build on the `astro-rebuild` branch. `/publications/` lists ever
 ## Outcome
 
 A researcher reaches any paper's DOI, arXiv, or project link and copies its BibTeX from one list, and adding a paper means editing `publications.bib` and nothing else.
+
+## Requirements
+
+- R1 (parent R1; EXPERIENCE Publications, Publication record to entry; page plan Findability): `/publications/` lists every bib record newest first, following the record-to-entry rules, with the year printed once per run. Each entry is anchored by its BibTeX key. The page carries a computed count and year range, abstract toggles, the `/publications.bib` download, and the page plan's title and description.
+- R2 (parent R1; EXPERIENCE Component Patterns, State Patterns, Voice and Tone): live search over title, authors, venue, and year, with type chips that carry computed totals, a status line announced to assistive technology, and the empty-search box with "Clear search".
+- R3 (parent R1; EXPERIENCE Copy BibTeX, State Patterns): Copy BibTeX on every entry copies that record from `publications.bib` unchanged and then reads "Copied". On a blocked clipboard it reads "Copy failed" and shows the record as selectable text.
+- R4 (parent R1; EXPERIENCE State Patterns): with script off, the full list, links, abstracts, and download work, and search, chips, count text, and Copy BibTeX are not shown.
+- R5 (parent R1, C3, C4, C6; DESIGN.md; EXPERIENCE Component Patterns, Accessibility Floor, Responsive): the Bench page shell every page reuses. It holds the top bar with current-page marking, the theme button, the skip link, the footer, self-hosted Plex fonts, the tab icon, and the social card, plus placeholder pages at `/` and `/courses/`.
+- R6 (parent R5; decision record Follow-up 1): a frozen data file maps all 73 old `content/publications/` folder names to their BibTeX keys. It is made before any bib record is deleted, and Lucas checks by hand the names that differ.
+- R7 (parent R1, R5; decision record Follow-up 6; initiative Decisions): the `Layman2023` and `Layman2016` duplicate pairs each lose their less complete record, and the map points each deleted record's old address at the kept key. The wrong DOI shared by `Song2020` and `Layman2020` is corrected.
+- R8 (parent R5; decision record Follow-up 2; initiative Decisions): the 57 quiz files and `resume.pdf` move into Astro's `public/` folder with equal checksums. The old Hugo output in `public/` is untracked, so it is removed before that commit, which also makes `.gitignore` ignore `dist/` instead of `public/`.
+- R9 (initiative Notes, Decision on quiz files): AGENTS.md protects the quiz files' addresses rather than their folder, and it drops the `hugo` warning and leave-`public/` rules. It also says story PRs target `astro-rebuild` until the cutover PR merges it into `main`. The change goes through bmad-project-context or outside the `bmad:context` markers.
+
+## Constraints
+
+- Parent C1 to C7 bind this epic.
+- C1 (page plan Findability, Deep links): anchors use BibTeX keys as written. Keys with punctuation (`doi:10.1177/21695067231192573`, `WilliamsL.LaymanandW.Krebs2004`) are escaped wherever a script looks them up.
+- C2 (EXPERIENCE Interaction Primitives): no single-key shortcuts, no pagination, no modals. Search is live, with no submit button.
 
 ## Done when
 
@@ -47,5 +70,10 @@ A researcher reaches any paper's DOI, arXiv, or project link and copies its BibT
 - design — _bmad-output/design-direction-academic-homepage/mockups/bench-3-publications.html
 
 ## Notes
+
+- Assumption: the source `[ASSUMPTION]` tags this epic builds are: status line wording "Showing N of M."; the "Copy failed" text and fallback box; hiding script-only controls with script off; the theme choice remembered per device; the skip link; the tab icon from the initials mark; one site-wide social card; page title and description wording; order within a year by month, then title; no "et al." shortening; the title, author-order, and bold-author rules; the BibTeX key as anchor; printing in the light theme.
+- Assumption: the builder finds the correct DOIs for `Song2020` and `Layman2020` by looking up each title in the ACM Digital Library.
+- Assumption: this epic adds Astro beside the existing npm packages. Removing Tailwind, Pagefind, and Preact stays with epic-old-addresses.
+- Decision (2026-12-03): no epic PRD. The parent, page plan, EXPERIENCE.md, and DESIGN.md settle behavior at personal stakes, so specialist reviews are skipped.
 
 - Decision (2026-12-03, Lucas): this epic covers only part of R5: the old-address map and the byte-for-byte move of the static files. Epic 5 delivers the rest.
