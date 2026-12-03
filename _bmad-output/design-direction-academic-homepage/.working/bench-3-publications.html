@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench round 3, Publications: Lucas Layman homepage mockup</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="bench-3.css">
+</head>
+<body>
+<div class="stage"><div id="frame">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="bench-3-home.html"><span class="brand__mark" aria-hidden="true">LL</span>Lucas Layman</a>
+      <nav class="nav" aria-label="Site">
+        <a href="bench-3-publications.html" aria-current="page">Publications</a><a href="bench-3-courses.html">Courses</a><a href="#projects">Projects</a><a href="#cv">CV</a>
+        <button class="themebtn" type="button" id="theme-toggle">Light theme</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="pagehead">
+        <p class="crumb"><a href="bench-3-home.html">Home</a> / Publications</p>
+        <h1>Publications</h1>
+        <p class="sub">73 entries from 2003 to 2025. Every entry has BibTeX you can copy; DOI, arXiv and abstract appear where the record has them.</p>
+      </div>
+
+      <div class="listwrap">
+        <div class="tools">
+          <div class="search">
+            <label class="vh" for="pub-q">Search publications</label>
+            <input id="pub-q" type="search" placeholder="Search title, author, venue or year" autocomplete="off">
+          </div>
+          <div class="chips" role="group" aria-label="Filter by type">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All 73</button>
+            <button class="chip" type="button" data-filter="conf" aria-pressed="false">Conference 43</button>
+            <button class="chip" type="button" data-filter="journal" aria-pressed="false">Journal 14</button>
+            <button class="chip" type="button" data-filter="other" aria-pressed="false">Software &amp; other 16</button>
+          </div>
+        </div>
+        <div class="statusline">
+          <p id="pub-status" role="status"></p>
+          <a class="lnk" href="#bib">Download publications.bib</a>
+        </div>
+        <ul id="pub-list"></ul>
+        <div class="empty" id="pub-empty" hidden>
+          <p>No publications match that search. Try an author name, a venue, or a year.</p>
+          <button class="btn" type="button" data-clear>Clear search</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Built from publications.bib, 73 entries, updated 2026-12-03</span>
+      <a href="#source">Source on GitHub</a>
+    </footer>
+  </div>
+</div></div>
+
+<script src="shared.js"></script>
+<script src="bench-3.js"></script>
+<script>
+benchInit({
+  name: 'Bench round 3: Publications',
+  summary: 'The full list on its own page: search, type filters, one ledger row per entry, newest first.',
+  note: 'Eight real entries stand in for all 73. "Edge cases" shows a search with no results.',
+});
+
+initPubs({
+  render: (p, i, rows) => `<li class="pub">
+    <div class="pub__yr">${i === 0 || rows[i - 1].year !== p.year ? p.year : `<span class="vh">${p.year}</span>`}</div>
+    <div>
+      <h2 class="pub__t">${esc(p.title)}</h2>
+      <p class="pub__m">${authorsHTML(p)}</p>
+      <p class="pub__v">${esc(p.venue)}${p.pages ? ', pp. ' + p.pages : ''}</p>
+      <div class="pub__a"><span class="tag">${TYPE_LABEL[p.type]}</span>${linksHTML(p)}</div>
+      ${p.abstract ? `<details class="pub__abs"><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>` : ''}
+    </div></li>`,
+});
+</script>
+</body>
+</html>

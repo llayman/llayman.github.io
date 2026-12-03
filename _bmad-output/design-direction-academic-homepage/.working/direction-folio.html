@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · Folio — Lucas Layman homepage mockup</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── Direction B · Folio ── tokens ── */
+#frame {
+  --bg: #FBF9F4; --surface: #FFFFFF; --rule: #E4DED0; --ink: #1C1B19; --mute: #5A564E;
+  --accent: #00605F; --on-accent: #FFFFFF; --ctl: #8A8376;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink); font: 400 18px/1.6 var(--serif);
+}
+#frame[data-theme="dark"] {
+  --bg: #14130F; --surface: #1D1B16; --rule: #34302A; --ink: #F1EEE7; --mute: #B5AEA0;
+  --accent: #5CC8C2; --on-accent: #14130F; --ctl: #7D766A;
+}
+:where(#frame) a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:where(#frame) :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; padding: 0; }
+:where(#frame) ul { list-style: none; }
+#frame :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.caps { font: 600 13px/1.4 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--mute); }
+
+.page { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 72px; max-width: 1120px; margin: 0 auto; padding: 56px 40px 40px; }
+
+/* identity column */
+.id { position: sticky; top: 96px; align-self: start; }
+.id img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 4px; display: block; }
+.id h1 { font: 600 32px/1.15 var(--serif); letter-spacing: -.01em; margin: 20px 0 6px; }
+.id__role { font: 400 16px/1.45 var(--sans); color: var(--mute); }
+.id__links { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); font: 400 16px/1.3 var(--sans); }
+.id__links li a { display: inline-flex; align-items: center; min-height: 32px; }
+.id__addr { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); font: 400 15px/1.5 var(--sans); color: var(--mute); }
+
+/* main column */
+.nav { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.nav a { font: 600 13px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; color: var(--mute);
+  display: inline-flex; align-items: center; min-height: 44px; }
+.nav a:hover { color: var(--accent); }
+.lede { font: 400 clamp(24px, 3.4cqi, 31px)/1.36 var(--serif); letter-spacing: -.005em; margin: 40px 0 0; max-width: 24em; }
+.sec { margin-top: 64px; }
+.sec__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+.sec__head h2 { font: 600 28px/1.2 var(--serif); letter-spacing: -.01em; }
+
+.courses li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.courses .code { font: 600 15px/1.4 var(--sans); letter-spacing: .03em; color: var(--mute); }
+.courses a { font: 400 16px/1.4 var(--sans); display: inline-flex; align-items: center; min-height: 24px; }
+.aside { font-style: italic; color: var(--mute); padding: 14px 0; border-bottom: 1px solid var(--rule); }
+
+/* publications */
+.tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; margin: 14px 0 6px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.tab { font: 400 16px/1 var(--sans); color: var(--mute); background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 0 2px; min-width: 24px; min-height: 36px; cursor: pointer; }
+.tab[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.search { flex: 1 1 220px; }
+.search input { width: 100%; min-height: 36px; padding: 0 2px; background: transparent; color: var(--ink);
+  border: 0; border-bottom: 1px solid var(--ctl); border-radius: 0; font: 400 16px/1 var(--sans); }
+.search input::placeholder { color: var(--mute); opacity: 1; }
+#pub-status { font: 400 14px/1.5 var(--sans); color: var(--mute); }
+
+.pub { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.pub__yr { font: 600 14px/2 var(--sans); letter-spacing: .05em; color: var(--mute); }
+.pub__t { font: 600 19px/1.38 var(--serif); }
+.pub__m { font-size: 17px; margin-top: 3px; }
+.pub__m strong { font-weight: 600; }
+.pub__v { font-size: 17px; font-style: italic; color: var(--mute); }
+.pub__a { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-top: 6px; font: 400 15px/1.4 var(--sans); }
+.pub__a .kind { color: var(--mute); }
+.lnk { font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  background: none; border: 0; padding: 0; cursor: pointer; min-height: 24px; display: inline-flex; align-items: center; }
+.pub__abs summary { font: 400 15px/1.4 var(--sans); color: var(--accent); cursor: pointer; min-height: 24px; display: inline-flex; align-items: center; gap: 6px; }
+.pub__abs summary::before { content: "+"; font-weight: 600; }
+.pub__abs[open] summary::before { content: "–"; }
+.pub__abs summary::-webkit-details-marker { display: none; }
+.pub__abs p { font: 400 16px/1.6 var(--serif); color: var(--mute); margin-top: 6px; padding-left: 16px; border-left: 2px solid var(--rule); max-width: 64ch; }
+.empty { padding: 24px 0; border-bottom: 1px solid var(--rule); font-style: italic; color: var(--mute); }
+.empty button { font: 400 16px/1 var(--sans); font-style: normal; color: var(--accent); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font: 600 16px/1 var(--sans); }
+
+.proj li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.proj h3 { font: 600 19px/1.35 var(--serif); display: inline; }
+.proj span { color: var(--mute); }
+
+.foot { max-width: 1120px; margin: 0 auto; padding: 24px 40px 40px; font: 400 14px/1.5 var(--sans); color: var(--mute); }
+.foot p { border-top: 1px solid var(--rule); padding-top: 16px; }
+
+/* narrow frame */
+@container site (max-width: 820px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 20px 24px; }
+  .id { position: static; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 16px; align-items: center; }
+  .id img { aspect-ratio: 1; border-radius: 50%; grid-row: span 2; }
+  .id h1 { font-size: 26px; margin: 0; align-self: end; }
+  .id__role { align-self: start; font-size: 15px; }
+  .id__links { grid-column: 1 / -1; margin-top: 16px; }
+  .id__links ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .id__links li a { min-height: 44px; }
+  .id__addr { display: none; }
+  .lede { margin-top: 28px; font-size: 23px; }
+  .sec { margin-top: 44px; }
+  .tab, .search input, .empty button { min-height: 44px; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lnk, .pub__abs summary { min-height: 44px; }
+  .courses li { grid-template-columns: 5.4em minmax(0, 1fr); gap: 4px 12px; }
+  .courses li a { grid-column: 2; display: inline-flex; align-items: center; min-height: 44px; }
+  .foot { padding: 16px 20px 28px; }
+}
+</style>
+</head>
+<body>
+<div class="stage"><div id="frame">
+  <div class="page">
+    <aside class="id" aria-label="About Lucas Layman">
+      <img src="../../../assets/media/authors/me.jpg" alt="Portrait of Lucas Layman">
+      <h1>Lucas Layman</h1>
+      <p class="id__role">Associate Professor of Computer Science<br>University of North Carolina Wilmington</p>
+      <nav class="id__links" aria-label="Profiles and contact">
+        <ul>
+          <li><a href="#email">Email</a></li>
+          <li><a href="#scholar">Google Scholar</a></li>
+          <li><a href="#github">GitHub</a></li>
+          <li><a href="#orcid">ORCID</a></li>
+          <li><a href="#linkedin">LinkedIn</a></li>
+          <li><a href="#cv">Curriculum vitae (PDF)</a></li>
+        </ul>
+      </nav>
+      <p class="id__addr">601 S. College Rd.<br>Campus Box 5935<br>Wilmington, NC 28403</p>
+    </aside>
+
+    <main>
+      <nav class="nav" aria-label="Site">
+        <a href="#pubs">Publications</a><a href="#courses">Courses</a><a href="#projects">Projects</a>
+      </nav>
+
+      <p class="lede">I research human factors in software engineering and computer security, with forays into machine learning and analytics.</p>
+      <p style="margin-top:20px;max-width:36em">I am an Associate Professor in the Department of Computer Science at UNC Wilmington, where I coordinate the Software Engineering program.</p>
+
+      <section class="sec" id="courses" aria-labelledby="h-courses">
+        <div class="sec__head"><h2 id="h-courses">Teaching</h2><p class="caps typical-only">Spring 2026</p></div>
+        <ul class="courses typical-only">
+          <li><span class="code">CSC 450</span><span>Software Engineering</span><a href="#canvas-450">Course page<span class="vh"> for CSC 450</span></a></li>
+          <li><span class="code">SENG 458</span><span>Software Practicum I</span><a href="#canvas-458">Course page<span class="vh"> for SENG 458</span></a></li>
+          <li><span class="code">SENG 495</span><span>Seminar in Software Engineering</span><a href="#canvas-495">Course page<span class="vh"> for SENG 495</span></a></li>
+        </ul>
+        <p class="aside edge-only">I am not teaching this term. Courses from earlier terms are listed below.</p>
+      </section>
+
+      <section class="sec" id="pubs" aria-labelledby="h-pubs">
+        <div class="sec__head"><h2 id="h-pubs">Publications</h2><p class="caps">73 works · 2003–2025</p></div>
+        <div class="tools">
+          <div class="tabs" role="group" aria-label="Filter by type">
+            <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="tab" type="button" data-filter="conf" aria-pressed="false">Conference</button>
+            <button class="tab" type="button" data-filter="journal" aria-pressed="false">Journal</button>
+            <button class="tab" type="button" data-filter="other" aria-pressed="false">Software &amp; other</button>
+          </div>
+          <div class="search">
+            <label class="vh" for="pub-q">Search publications</label>
+            <input id="pub-q" type="search" placeholder="Search by title, author or venue" autocomplete="off">
+          </div>
+        </div>
+        <p id="pub-status" role="status"></p>
+        <ul id="pub-list"></ul>
+        <div class="empty" id="pub-empty" hidden>
+          <p>Nothing in the list matches that search. <button type="button" data-clear>Show everything again</button></p>
+        </div>
+        <a class="more" href="#all">All 73 publications</a>
+      </section>
+
+      <section class="sec" id="projects" aria-labelledby="h-projects">
+        <div class="sec__head"><h2 id="h-projects">Projects</h2><p class="caps">Phase 2</p></div>
+        <ul class="proj">
+          <li><h3>Cry Wolf IDS Simulator</h3> <span>— an experiment platform for studying how analysts handle intrusion alerts.</span></li>
+          <li><h3>Coastal Eco Explorer</h3> <span>— a mobile application for ecology education.</span></li>
+          <li><h3>Municipal Water Quality Dashboard</h3> <span>— designed, built and evaluated with a municipal partner.</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <footer class="foot"><p>Lucas Layman · Department of Computer Science, UNC Wilmington · Publications generated from one BibTeX file.</p></footer>
+</div></div>
+
+<script src="shared.js"></script>
+<script>
+initChrome({
+  name: 'Direction B · Folio',
+  summary: 'Editorial scholar. Warm paper, Source Serif 4 for reading, a fixed identity column, deep teal links.',
+  note: 'Borrowed from clairelegoues.com: identity sidebar, short nav, text-first calm, light and dark. Changed: serif body as well as headings, teal instead of crimson, the bibliography set like a printed reference list.',
+  theme: 'light',
+});
+
+initPubs({
+  render: (p, i, rows) => `<li class="pub">
+    <div class="pub__yr">${i === 0 || rows[i - 1].year !== p.year ? p.year : `<span class="vh">${p.year}</span>`}</div>
+    <div>
+      <h3 class="pub__t">${esc(p.title)}</h3>
+      <p class="pub__m">${authorsHTML(p)}</p>
+      <p class="pub__v">${esc(p.venue)}${p.pages ? ', ' + p.pages : ''}</p>
+      <div class="pub__a"><span class="kind">${TYPE_LABEL[p.type]}</span>${linksHTML(p)}</div>
+      ${p.abstract ? `<details class="pub__abs"><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>` : ''}
+    </div></li>`,
+});
+</script>
+</body>
+</html>

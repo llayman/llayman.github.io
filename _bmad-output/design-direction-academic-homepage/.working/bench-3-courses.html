@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench round 3, Courses: Lucas Layman homepage mockup</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="bench-3.css">
+</head>
+<body>
+<div class="stage"><div id="frame">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="bench-3-home.html"><span class="brand__mark" aria-hidden="true">LL</span>Lucas Layman</a>
+      <nav class="nav" aria-label="Site">
+        <a href="bench-3-publications.html">Publications</a><a href="bench-3-courses.html" aria-current="page">Courses</a><a href="#projects">Projects</a><a href="#cv">CV</a>
+        <button class="themebtn" type="button" id="theme-toggle">Light theme</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="pagehead">
+        <p class="crumb"><a href="bench-3-home.html">Home</a> / Courses</p>
+        <h1>Courses</h1>
+        <p class="sub">Courses I teach or have taught at UNC Wilmington, with the catalogue description and the terms for each. Canvas links appear only for the current term.</p>
+      </div>
+
+      <div class="listwrap">
+        <ul>
+          <li class="course">
+            <span class="code">CSC 450</span>
+            <div>
+              <h2>Software Engineering</h2>
+              <p class="desc">[Stand-in, not the catalogue wording.] The catalogue description sits here: what the course covers, its prerequisites and its credit hours, in about forty words.</p>
+              <div class="taught">
+                <span class="lbl">Taught</span>
+                <span class="term term--now typical-only">Spring 2026, current</span>
+                <span class="term edge-only">Spring 2026</span>
+                <span class="term">Fall 2025</span><span class="term">Spring 2025</span><span class="term">Fall 2024</span>
+              </div>
+              <a class="lnk typical-only" href="#canvas-450">Open in Canvas<span class="vh">: CSC 450, Spring 2026</span></a>
+            </div>
+          </li>
+          <li class="course">
+            <span class="code">SENG 458</span>
+            <div>
+              <h2>Software Practicum I</h2>
+              <p class="desc">[Stand-in, not the catalogue wording.] The catalogue description sits here. A second sentence shows how a longer description wraps at this width before the list of terms begins.</p>
+              <div class="taught">
+                <span class="lbl">Taught</span>
+                <span class="term term--now typical-only">Spring 2026, current</span>
+                <span class="term edge-only">Spring 2026</span>
+                <span class="term">Spring 2025</span>
+              </div>
+              <a class="lnk typical-only" href="#canvas-458">Open in Canvas<span class="vh">: SENG 458, Spring 2026</span></a>
+              <div class="shots">
+                <p class="lbl">Student projects (future)</p>
+                <ul>
+                  <li>Screenshot slot</li><li>Screenshot slot</li><li>Screenshot slot</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="course">
+            <span class="code">SENG 495</span>
+            <div>
+              <h2>Seminar in Software Engineering</h2>
+              <p class="desc">[Stand-in, not the catalogue wording.] The catalogue description sits here.</p>
+              <div class="taught">
+                <span class="lbl">Taught</span>
+                <span class="term term--now typical-only">Spring 2026, current</span>
+                <span class="term edge-only">Spring 2026</span>
+                <span class="term">Spring 2025</span><span class="term">Spring 2024</span>
+              </div>
+              <a class="lnk typical-only" href="#canvas-495">Open in Canvas<span class="vh">: SENG 495, Spring 2026</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Built from publications.bib, 73 entries, updated 2026-12-03</span>
+      <a href="#source">Source on GitHub</a>
+    </footer>
+  </div>
+</div></div>
+
+<script src="shared.js"></script>
+<script src="bench-3.js"></script>
+<script>
+benchInit({
+  name: 'Bench round 3: Courses',
+  summary: 'One entry per course: catalogue description, the terms you taught it, and a Canvas link only while it is the current term.',
+  note: 'The descriptions are stand-ins and the past terms are examples, until you send the real ones. "Edge cases" shows a term with no current courses. The screenshot slots under SENG 458 show where student projects could go later.',
+});
+</script>
+</body>
+</html>
