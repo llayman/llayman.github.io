@@ -1,0 +1,48 @@
+---
+type: epic
+title: "Every old address keeps working when the site switches to Astro"
+parent: initiative-astro-homepage
+covers: [R5, R6]
+sources:
+  - _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md
+companions: []
+after: []
+refined: false
+risk: high
+---
+
+# Every old address keeps working when the site switches to Astro
+
+## Description
+
+The 73 old `/publications/<slug>/` addresses become static redirect pages, generated from epic 1's old-address map, that forward to `/publications/#<key>`. Dead addresses reach the not-found page, and epic 2's link check proves every old address. The site also gains `sitemap.xml`, `robots.txt`, and canonical addresses. Then one cutover PR merges `astro-rebuild` into `main`. It deploys through the official Astro action, removes the Hugo toolchain and the import pipeline, and rewrites AGENTS.md and README.md for Astro.
+
+## Outcome
+
+Every link to the old site, including the external links to the quiz images, still lands on the right content after the switch, and the Astro site is live.
+
+## Done when
+
+- The link check against the page plan's list of old addresses passes in CI: all 73 redirects land on an existing anchor, and the 57 quiz files and `resume.pdf` resolve.
+- The retired listing pages and feed reach the not-found page.
+- The live GitHub Pages site serves the Astro build from `main`, with the same quiz-file and `resume.pdf` checksums as before the move.
+- None of the files listed in decision record Follow-up 5 remain. `scripts/migrate_pubs.py`, `import-publications.yml`, and the Tailwind, Pagefind, and Preact packages are gone.
+- AGENTS.md and README.md describe how to run, verify, and edit the Astro site, and the `hugoblox.yaml` pin rule and the publication-import pitfall are gone.
+
+## Boundaries
+
+- Out: per-paper pages; an old address only forwards.
+- Out: structured data and Google Scholar crawler work, unless Lucas puts them in scope (initiative Notes, open question).
+- Must not change: the addresses of the quiz files and `/uploads/resume.pdf`.
+
+## References
+
+- parent — _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md, Requirements R5 and R6
+- architecture — _bmad-output/decision-record-astro-rebuild/decision-record-astro-rebuild.md, Follow-ups 4, 5 and Confirmation
+- design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#addresses-that-already-exist
+- design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#not-found
+- design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#state-patterns
+
+## Notes
+
+- Decision (2026-12-03, Lucas): this epic covers the rest of R5 (redirects, not-found page, address proof) and all of R6.
