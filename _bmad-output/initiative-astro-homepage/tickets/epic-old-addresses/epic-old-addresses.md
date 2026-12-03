@@ -15,7 +15,7 @@ risk: high
 
 ## Description
 
-The 73 old `/publications/<slug>/` addresses become static redirect pages, generated from epic 1's old-address map, that forward to `/publications/#<key>`. Dead addresses reach the not-found page, and epic 2's link check proves every old address. The site also gains `sitemap.xml`, `robots.txt`, and canonical addresses. Then one cutover PR merges `astro-rebuild` into `main`. It deploys through the official Astro action, removes the Hugo toolchain and the import pipeline, and rewrites AGENTS.md and README.md for Astro.
+The 73 old `/publications/<slug>/` addresses become static redirect pages, generated from epic 1's old-address map, that forward to `/publications/#<key>`. Dead addresses reach the not-found page, and epic 2's link check proves every old address. The site also gains `sitemap.xml`, `robots.txt`, canonical addresses, and structured data: person labels and scholarly-article labels on the existing pages. Then one cutover PR merges `astro-rebuild` into `main`. It deploys through the official Astro action, removes the Hugo toolchain and the import pipeline, and rewrites AGENTS.md and README.md for Astro.
 
 ## Outcome
 
@@ -25,6 +25,7 @@ Every link to the old site, including the external links to the quiz images, sti
 
 - The link check against the page plan's list of old addresses passes in CI: all 73 redirects land on an existing anchor, and the 57 quiz files and `resume.pdf` resolve.
 - The retired listing pages and feed reach the not-found page.
+- The built pages carry structured data for Lucas as a person and for each publication as a scholarly article, and it passes a structured-data validator with no errors.
 - The live GitHub Pages site serves the Astro build from `main`, with the same quiz-file and `resume.pdf` checksums as before the move.
 - None of the files listed in decision record Follow-up 5 remain. `scripts/migrate_pubs.py`, `import-publications.yml`, and the Tailwind, Pagefind, and Preact packages are gone.
 - AGENTS.md and README.md describe how to run, verify, and edit the Astro site, and the `hugoblox.yaml` pin rule and the publication-import pitfall are gone.
@@ -32,7 +33,7 @@ Every link to the old site, including the external links to the quiz images, sti
 ## Boundaries
 
 - Out: per-paper pages; an old address only forwards.
-- Out: structured data and Google Scholar crawler work, unless Lucas puts them in scope (initiative Notes, open question).
+- Out: new pages for structured data or Google Scholar; the labels go on the existing pages.
 - Must not change: the addresses of the quiz files and `/uploads/resume.pdf`.
 
 ## References
@@ -46,3 +47,4 @@ Every link to the old site, including the external links to the quiz images, sti
 ## Notes
 
 - Decision (2026-12-03, Lucas): this epic covers the rest of R5 (redirects, not-found page, address proof) and all of R6.
+- Decision (2026-12-03, Lucas): structured data (person and scholarly-article labels) is in phase 1 and lives here with the other site-wide metadata.

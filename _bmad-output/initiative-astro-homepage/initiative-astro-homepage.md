@@ -65,7 +65,7 @@ Students, researchers, and other visitors find what they came for on the page th
 - Out: student-project screenshot images. Courses supports the strip, but no course has images yet.
 - Touch point: `publications.bib`, where only duplicate records are deleted; owner: epic-publications.
 - Touch point: browser-tab icon and social preview card, in the page shell; owner: epic-publications.
-- Touch point: `sitemap.xml`, `robots.txt`, and canonical addresses; owner: epic-old-addresses.
+- Touch point: `sitemap.xml`, `robots.txt`, canonical addresses, and structured data for the person and the scholarly articles; owner: epic-old-addresses.
 - Touch point: removing `scripts/migrate_pubs.py`, `import-publications.yml`, and the Tailwind, Pagefind, and Preact packages; owner: epic-old-addresses.
 - Tracer path: `publications.bib` feeds the Publications page in the Bench shell, PR checks guard every later change, course data feeds Courses and then Home, and the old addresses are preserved in the cutover PR to `main`.
 
@@ -100,5 +100,5 @@ Students, researchers, and other visitors find what they came for on the page th
 - Decision (2026-12-03, Lucas): five epics in this order: publications, build checks, courses, home, old addresses. Checks come second so later epics are built under them, and Courses comes before Home because Home shows the course data.
 - Decision (2026-12-03, Lucas): stories merge into an `astro-rebuild` branch made from `main`, and epic-old-addresses merges that branch into `main` in the one cutover PR.
 - Decision (2026-12-03, Lucas): epic-publications ships placeholder pages at `/` and `/courses/` so the link check passes from the start. Epics courses and home replace them.
-- Open question: are structured data (person, scholarly article) and Google Scholar's crawler needs in phase 1, or out? The page plan hands them to the build without deciding. Owner: Lucas.
+- Decision (2026-12-03, Lucas): structured data is in phase 1. The existing pages carry labels that tell search engines this is a person and these are scholarly articles. No new pages are added. Owner: epic-old-addresses.
 - Parked: the six-month review (about 2027-06, decision record Confirmation) measures after cutover and sits outside this initiative.
