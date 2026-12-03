@@ -1,0 +1,52 @@
+# Epics of initiative-astro-homepage, in build order.
+
+[[epic]]
+id = 1
+slug = "epic-publications"
+title = "Visitors find and cite any paper on the Publications page"
+description = "The Publications page lists every paper from publications.bib, each anchored by its BibTeX key, with search, type filters, Copy BibTeX, abstracts, and the .bib download, inside the Bench page shell every later page reuses; epic 4 reuses its bib reader and publication entry. It also saves the frozen old-slug-to-key map that epic 5 redirects from, deletes the duplicate bib records, and moves the static files into Astro's public folder with their bytes unchanged, rewording the AGENTS.md rules that move breaks."
+covers = ["R1", "R5"] # R5 part: the slug map and the byte-for-byte static-file move; epic 5 delivers the redirects, not-found page, and address proof
+
+[[epic]]
+id = 2
+slug = "epic-build-checks"
+title = "Broken changes fail the pull request"
+description = "Every pull request runs astro check, the build, a link check, and an accessibility check in both themes, and any failure blocks it; epic 5 extends the link check to every old address."
+covers = ["R2"]
+after = [{ epic = 1, needs = "the Astro project and a built page to check" }]
+
+[[epic]]
+id = 3
+slug = "epic-courses"
+title = "Students see every course taught on the Courses page"
+description = "The Courses page shows all eleven courses from schema-checked course data, the current semester's first with Canvas links; the home page reuses that course data and current term."
+covers = ["R3"]
+after = [
+  { epic = 1, needs = "the Astro project and the Bench page shell" },
+  { epic = 2, needs = "the PR checks its Done when relies on" },
+]
+
+[[epic]]
+id = 4
+slug = "epic-home"
+title = "Visitors learn who Lucas is and reach him from the home page"
+description = "The home page shows the hero, the profile panel, this term's courses from epic 3's course data, and three selected publications in epic 1's entry style, with profile data and the portrait moved out of the Hugo folders."
+covers = ["R4"]
+after = [
+  { epic = 1, needs = "the bib reader and the publication entry with Copy BibTeX" },
+  { epic = 2, needs = "the accessibility and link checks its Done when runs" },
+  { epic = 3, needs = "the course data and the current term" },
+]
+
+[[epic]]
+id = 5
+slug = "epic-old-addresses"
+title = "Every old address keeps working when the site switches to Astro"
+description = "The old per-paper addresses forward to their entries through epic 1's slug map, dead addresses reach the not-found page, and epic 2's link check proves every old address. One cutover PR then puts the Astro site live on main, removes the Hugo toolchain and the import pipeline, and rewrites AGENTS.md and README.md."
+covers = ["R5", "R6"] # R5 part: redirects, not-found page, and the address proof
+after = [
+  { epic = 1, needs = "the slug map and the BibTeX-key anchors the redirects land on" },
+  { epic = 2, needs = "the link check that proves every old address" },
+  { epic = 3, needs = "a finished Courses page to cut over" },
+  { epic = 4, needs = "a finished home page to cut over" },
+]

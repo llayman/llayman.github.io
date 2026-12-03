@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three design directions — Lucas Layman homepage</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: #0f1012; color: #f3f4f6; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid #3a3d44; }
+  h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 600; }
+  button { min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid #8a9099; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #f3f4f6; color: #0f1012; border-color: #f3f4f6; font-weight: 600; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+  a { color: #9fd3ff; margin-left: auto; }
+  iframe { flex: 1; width: 100%; border: 0; background: #e4e6e9; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Homepage directions</h1>
+  <div role="group" aria-label="Choose a direction">
+    <button type="button" data-src="direction-bench.html" aria-pressed="true">A · Bench</button>
+    <button type="button" data-src="direction-folio.html" aria-pressed="false">B · Folio</button>
+    <button type="button" data-src="direction-launchpad.html" aria-pressed="false">C · Launchpad</button>
+  </div>
+  <a id="solo" href="direction-bench.html">Open this direction in its own tab</a>
+</header>
+<iframe id="view" src="direction-bench.html" title="Direction A · Bench mockup"></iframe>
+<script>
+  const view = document.getElementById('view'), solo = document.getElementById('solo');
+  const buttons = [...document.querySelectorAll('[data-src]')];
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    view.src = solo.href = b.dataset.src;
+    view.title = 'Direction ' + b.textContent + ' mockup';
+  }));
+</script>
+</body>
+</html>

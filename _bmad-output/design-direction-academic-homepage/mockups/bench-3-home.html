@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench, Home: Lucas Layman homepage mockup</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="bench-3.css">
+</head>
+<body>
+<div class="stage"><div id="frame">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="bench-3-home.html" aria-current="page"><span class="brand__mark" aria-hidden="true">LL</span>Lucas Layman</a>
+      <nav class="nav" aria-label="Site">
+        <a href="bench-3-publications.html">Publications</a><a href="bench-3-courses.html">Courses</a><a href="#projects">Projects</a><a href="#cv">CV</a>
+        <button class="themebtn" type="button" id="theme-toggle">Light theme</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <p class="lbl">Associate Professor of Computer Science, UNC Wilmington</p>
+          <h1 id="name">Lucas Layman</h1>
+          <p class="lead">I research human factors in software engineering and computer security, with forays into machine learning and analytics.</p>
+          <div class="btns">
+            <a class="btn btn--primary" href="#email">Email</a>
+            <a class="btn" href="#scholar">Google Scholar</a>
+            <a class="btn" href="#github">GitHub</a>
+            <a class="btn" href="#orcid">ORCID</a>
+            <a class="btn" href="#linkedin">LinkedIn</a>
+            <a class="btn" href="#cv">CV (PDF)</a>
+          </div>
+        </div>
+
+        <aside class="readout" aria-label="Profile summary">
+          <div class="readout__head">
+            <img src="me.jpg" alt="Portrait of Lucas Layman">
+            <div>
+              <p class="lbl">Office hours</p>
+              <p>Tuesday, 8:30 to 11:30</p>
+            </div>
+          </div>
+          <dl class="kv">
+            <dt>Role</dt><dd>Associate Professor; Software Engineering Program Coordinator</dd>
+            <dt>Dept</dt><dd>Computer Science, University of North Carolina Wilmington</dd>
+            <dt>Office</dt><dd>601 S. College Rd., Campus Box 5935, Wilmington, NC 28403</dd>
+            <dt>Also</dt><dd>Chief Technology Officer, NSAT Systems</dd>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="sec" id="courses" aria-labelledby="h-courses">
+        <div class="sec__head"><p class="lbl"><span class="num">01</span> Teaching</p><h2 id="h-courses">Courses this term</h2></div>
+        <div>
+          <div class="typical-only">
+            <p class="lbl termline">Spring 2026</p>
+            <ul class="rows">
+              <li><span class="code">CSC 450</span><span>Software Engineering</span><a class="lnk" href="#canvas-450">Canvas<span class="vh"> page for CSC 450</span></a></li>
+              <li><span class="code">SENG 458</span><span>Software Practicum I</span><a class="lnk" href="#canvas-458">Canvas<span class="vh"> page for SENG 458</span></a></li>
+              <li><span class="code">SENG 495</span><span>Seminar in Software Engineering</span><a class="lnk" href="#canvas-495">Canvas<span class="vh"> page for SENG 495</span></a></li>
+            </ul>
+          </div>
+          <p class="note edge-only">No courses this term.</p>
+          <a class="more" href="bench-3-courses.html">All courses and past terms</a>
+        </div>
+      </section>
+
+      <section class="sec" id="pubs" aria-labelledby="h-pubs">
+        <div class="sec__head"><p class="lbl"><span class="num">02</span> Research</p><h2 id="h-pubs">Selected publications</h2></div>
+        <div>
+          <ul id="sel"></ul>
+          <a class="more" href="bench-3-publications.html">All 73 publications</a>
+        </div>
+      </section>
+
+      <section class="sec" id="projects" aria-labelledby="h-projects">
+        <div class="sec__head"><p class="lbl"><span class="num">03</span> Research</p><h2 id="h-projects">Selected projects</h2></div>
+        <div>
+          <div class="cards">
+            <article class="card"><p class="lbl">Security</p><h3>Cry Wolf IDS Simulator</h3><p>Experiment platform for studying how analysts handle intrusion alerts.</p></article>
+            <article class="card"><p class="lbl">Education</p><h3>Coastal Eco Explorer</h3><p>Mobile application for ecology education.</p></article>
+            <article class="card"><p class="lbl">Civic data</p><h3>Municipal Water Quality Dashboard</h3><p>Dashboard designed, built and evaluated with a municipal partner.</p></article>
+          </div>
+          <a class="more" href="#projects-page">All projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>© 2026 Lucas Layman</span>
+      <a href="#source">Source on GitHub</a>
+    </footer>
+  </div>
+</div></div>
+
+<script src="shared.js"></script>
+<script src="bench-3.js"></script>
+<script>
+benchInit({
+  name: 'Bench, approved: Home',
+  summary: 'Short home page. UNCW teal accent. Theme follows your system setting; the button in the top bar switches it.',
+  note: 'Still stand-ins: the four selected publications, the three project blurbs, and the term ("Spring 2026" comes from the old site).',
+});
+
+// Four entries standing in for a hand-picked selection.
+const SELECTED = ['Layman2025', 'Layman2024', 'Layman2023', 'Roden2020'];
+const sel = $('#sel');
+sel.innerHTML = SELECTED.map(k => PUBS.find(p => p.key === k)).map(p => `<li class="pub">
+  <div class="pub__yr">${p.year}</div>
+  <div>
+    <h3 class="pub__t">${esc(p.title)}</h3>
+    <p class="pub__m">${authorsHTML(p)}</p>
+    <p class="pub__v">${esc(p.venue)}</p>
+    <div class="pub__a">${linksHTML(p)}</div>
+  </div></li>`).join('');
+bindBibCopy(sel);
+</script>
+</body>
+</html>

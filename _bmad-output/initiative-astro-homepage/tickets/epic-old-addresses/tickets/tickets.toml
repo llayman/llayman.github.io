@@ -1,0 +1,38 @@
+# Stories of epic-old-addresses, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Old addresses forward to their papers and dead ones reach the not-found page"
+description = "The 73 old per-paper addresses forward to their entries, dead addresses reach the not-found page, the link check proves every old address, and the site gains its sitemap, robots file, canonical addresses, and structured data."
+verify = "Open /publications/layman-2025/ and /publications/doi-10-1177-21695067231192573/: each lands on its entry; /tags/ shows the not-found page; the CI link check lists all old addresses as passing; a structured-data validator shows no errors on / and /publications/."
+covers = ["R1", "R2", "R3", "R4"]
+after = ["1.1", "1.2", "2.1"]
+hitl = false
+risk = "high"
+refine = true
+references = [
+  "architecture — _bmad-output/decision-record-astro-rebuild/decision-record-astro-rebuild.md, Decision and Confirmation",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#addresses-that-already-exist",
+  "design — _bmad-output/website-design-academic-homepage/website-design-academic-homepage.md#findability-and-page-metadata",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#not-found",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#component-patterns",
+  "design — _bmad-output/website-design-academic-homepage/EXPERIENCE.md#state-patterns",
+  "design — _bmad-output/design-direction-academic-homepage/DESIGN.md",
+]
+
+[[entry]]
+id = 2
+type = "story"
+title = "The Astro site goes live on main with Hugo removed"
+description = "One cutover PR merges astro-rebuild into main, deploying through the official Astro action with the Hugo toolchain gone and AGENTS.md and README.md rewritten. Lucas merges it and checks the live site."
+verify = "After the merge, the live site shows the new home page; the quiz files and resume.pdf checksums match the values story 1.1 recorded; three old per-paper addresses forward on the live site; none of the Follow-up 5 files remain on main."
+covers = ["R5", "R6", "R7"]
+after = [1, "3.1", "4.1"]
+hitl = true
+risk = "high"
+refine = true
+references = [
+  "architecture — _bmad-output/decision-record-astro-rebuild/decision-record-astro-rebuild.md, Follow-ups 4, 5 and Confirmation",
+  "parent — _bmad-output/initiative-astro-homepage/initiative-astro-homepage.md, Done when",
+]

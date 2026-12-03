@@ -1,0 +1,36 @@
+/* Shared by every direction mockup: local fonts, the grey mockup toolbar, and the
+   resizable frame. Nothing in this file is part of a design direction. */
+@import url("fonts/fonts.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #e4e6e9; color: #1b1d21; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* ── Mockup toolbar (not part of the design) ── */
+.mk { position: sticky; top: 0; z-index: 50; background: #1b1d21; color: #f3f4f6; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.mk__id { flex: 1 1 340px; min-width: 0; }
+.mk__id strong { font-size: 15px; }
+.mk__id span { display: block; color: #c9cdd4; font-size: 13px; }
+.mk__grp { display: flex; align-items: center; gap: 6px; }
+.mk__lbl { font-size: 12px; color: #c9cdd4; }
+.mk button { min-height: 36px; padding: 0 12px; border: 1px solid #8a9099; background: transparent; color: #f3f4f6;
+  border-radius: 6px; font: inherit; cursor: pointer; }
+.mk button[aria-pressed="true"] { background: #f3f4f6; color: #1b1d21; border-color: #f3f4f6; }
+.mk button:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+.mk__note { flex-basis: 100%; margin: 0; color: #c9cdd4; font-size: 12.5px; }
+
+.stage { padding: 20px; display: flex; justify-content: center; }
+#frame { container-type: inline-size; container-name: site; width: 100%; max-width: 1280px;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, .18); overflow: clip; }
+#frame[data-viewport="mobile"] { width: 390px; border-radius: 22px; }
+#frame[data-state="typical"] .edge-only { display: none !important; }
+#frame[data-state="edge"] .typical-only { display: none !important; }
+
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 480px) { .stage { padding: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
