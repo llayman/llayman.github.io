@@ -18,7 +18,9 @@ test('name forms: given name first, record order, Layman in bold', () => {
     'Lucas Layman', 'L. Layman', 'Lucas Layman', 'Corporate Name', 'Dennis S Kubasko Jr.', 'Robert St. Amant', 'Lucas M Layman',
   ]);
   assert.deepEqual(authors.map((a) => a.bold), [true, true, true, false, false, false, true]);
-  assert.equal(parseAuthors('Williams, L and Layman, Laurie')[0].bold, false);
+  const [williams, laurie] = parseAuthors('Williams, L and Layman, Laurie');
+  assert.equal(williams.bold, false);
+  assert.equal(laurie.bold, true);
   assert.equal(parseAuthors('Layman, Anna')[0].bold, false);
 });
 

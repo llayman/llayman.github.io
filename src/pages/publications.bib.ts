@@ -1,10 +1,7 @@
-// Serves the repository's publications.bib, byte for byte, at /publications.bib.
-// The build runs from the project root, where the file lives.
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+// Serves the repository's publications.bib, unchanged, at /publications.bib.
+// It imports the file the same way the Publications page does, so both always use the same file.
 import type { APIRoute } from 'astro';
+import bibText from '../../publications.bib?raw';
 
-export const GET: APIRoute = async () => {
-  const bytes = await readFile(resolve(process.cwd(), 'publications.bib'));
-  return new Response(bytes, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-};
+export const GET: APIRoute = () =>
+  new Response(bibText, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -70,6 +70,30 @@ const cardAlt = `Portrait of ${site.name}`;
             <a href={item.href} aria-current={item.id === current ? 'page' : undefined}>{item.label}</a>
           ))}
           <button class="themebtn" type="button" id="theme-toggle">Dark theme</button>
+          <script is:inline>
+            // The theme button names the theme it switches to and remembers the choice.
+            (function () {
+              var root = document.documentElement;
+              var button = document.getElementById('theme-toggle');
+              var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+              function current() {
+                return root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+              }
+              function label() {
+                button.textContent = current() === 'dark' ? 'Light theme' : 'Dark theme';
+              }
+              button.addEventListener('click', function () {
+                var next = current() === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try {
+                  localStorage.setItem('theme', next);
+                } catch (e) {}
+                label();
+              });
+              systemDark.addEventListener('change', label);
+              label();
+            })();
+          </script>
         </nav>
       </header>
       <main id="main">
@@ -80,29 +104,5 @@ const cardAlt = `Portrait of ${site.name}`;
         <a href={site.source}>Source on GitHub</a>
       </footer>
     </div>
-    <script is:inline>
-      // The theme button names the theme it switches to and remembers the choice.
-      (function () {
-        var root = document.documentElement;
-        var button = document.getElementById('theme-toggle');
-        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-        function current() {
-          return root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
-        }
-        function label() {
-          button.textContent = current() === 'dark' ? 'Light theme' : 'Dark theme';
-        }
-        button.addEventListener('click', function () {
-          var next = current() === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('theme', next);
-          } catch (e) {}
-          label();
-        });
-        systemDark.addEventListener('change', label);
-        label();
-      })();
-    </script>
   </body>
 </html>

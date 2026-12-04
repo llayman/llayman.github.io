@@ -76,6 +76,8 @@ html:not(.js) .themebtn { display: none; }
 /* ── publication list ── */
 .listwrap { padding-bottom: 48px; }
 .statusline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-bottom: 6px; }
+/* The download link sits at the right, with or without the status text before it. */
+.statusline > :last-child { margin-left: auto; }
 
 /* ── publication entry ── */
 .pub { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule);
