@@ -6,7 +6,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint": "echo 'TODO: add lint script'",
-    "pagefind": "pagefind --site public"
+    "pagefind": "pagefind --site dist"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
