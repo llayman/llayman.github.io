@@ -6,9 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "pnpm run check:types && pnpm run build && pnpm run check:links && pnpm run check:a11y",
+    "check": "pnpm run check:types && pnpm run build && pnpm run check:links && pnpm run check:addresses && pnpm run check:a11y",
     "check:types": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "check:addresses": "node scripts/check-old-addresses.mjs",
     "check:a11y": "playwright test",
     "lint": "echo 'TODO: add lint script'",
     "pagefind": "pagefind --site dist"

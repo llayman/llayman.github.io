@@ -1,0 +1,16 @@
+---
+// The not-found page. GitHub Pages serves /404.html for any address the site doesn't have,
+// including the retired HugoBlox listings (/authors/, /tags/, /publication_types/, /index.xml).
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found, Lucas Layman" noindex>
+  <div class="pagehead">
+    <h1>Page not found</h1>
+    <p class="sub">That address is not on this site.</p>
+  </div>
+  <ul class="notfound">
+    <li><a class="lnk" href="/">Home</a></li>
+    <li><a class="lnk" href="/publications/">Publications</a></li>
+    <li><a class="lnk" href="/courses/">Courses</a></li>
+  </ul>
+</Base>

@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import PublicationEntry from '../../components/PublicationEntry.astro';
 import { TYPE_LABEL, parseBib, type TypeGroup } from '../../lib/bib';
+import { articlesLd, ldJson } from '../../lib/jsonld';
 import bibText from '../../../publications.bib?raw';
 
 const pubs = parseBib(bibText);
@@ -23,6 +24,7 @@ const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math
   description="Papers, articles, and software by Lucas Layman, with a link to each paper where one exists and BibTeX for every entry."
   current="publications"
 >
+  <script slot="head" type="application/ld+json" set:html={ldJson(articlesLd(pubs))} />
   <div class="pagehead">
     <p class="crumb"><a href="/">Home</a>{' / Publications'}</p>
     <h1>Publications</h1>

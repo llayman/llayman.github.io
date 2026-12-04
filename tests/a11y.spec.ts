@@ -1,11 +1,14 @@
-import { globSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// Every built page, found at run time, so a new page needs no change here.
+// Every built page, found at run time, so a new page needs no change here. The 73 old per-paper
+// addresses are left out: each redirects to /publications/ at once, so axe would only re-check it.
 const distDir = fileURLToPath(new URL('../dist/', import.meta.url));
-const files = globSync('**/*.html', { cwd: distDir }).sort();
+const slugs = JSON.parse(readFileSync(new URL('../src/data/legacy-publication-slugs.json', import.meta.url), 'utf8'));
+const redirects = Object.keys(slugs).map((slug) => `publications/${slug}/index.html`);
+const files = globSync('**/*.html', { cwd: distDir, exclude: redirects }).sort();
 if (files.length === 0) {
   throw new Error(`No HTML pages in ${distDir}. Run \`pnpm build\` first.`);
 }
