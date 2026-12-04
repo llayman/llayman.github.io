@@ -1,0 +1,44 @@
+---
+// One publication entry. Shows only the fields the record has; see
+// EXPERIENCE.md, "Publication record to entry".
+import { TYPE_LABEL, arxivHref, authorName, doiHref, type Publication } from '../lib/bib';
+
+interface Props {
+  pub: Publication;
+  /** Print the year: true on the first entry of each year; the others carry it as hidden text. */
+  showYear: boolean;
+}
+
+const { pub, showYear } = Astro.props;
+const venueLine = [pub.venue, pub.pages && `pp. ${pub.pages}`].filter(Boolean).join(', ');
+const forTitle = ` for ${pub.title}`;
+---
+<li class="pub" id={pub.key}>
+  <div class="pub__yr">{showYear ? pub.year : <span class="vh">{pub.year}</span>}</div>
+  <div>
+    <h2 class="pub__t">{pub.title}</h2>
+    {pub.authors.length > 0 && (
+      <p class="pub__m">
+        {pub.authors.map((author, i) => (
+          <Fragment>
+            {i > 0 && ', '}
+            {author.bold ? <strong>{authorName(author)}</strong> : authorName(author)}
+          </Fragment>
+        ))}
+      </p>
+    )}
+    {venueLine && <p class="pub__v">{venueLine}</p>}
+    <div class="pub__a">
+      <span class="tag">{TYPE_LABEL[pub.type]}</span>
+      {pub.doi && <a class="lnk" href={doiHref(pub.doi)}>DOI<span class="vh">{forTitle}</span></a>}
+      {pub.arxiv && <a class="lnk" href={arxivHref(pub.arxiv)}>arXiv<span class="vh">{` preprint of ${pub.title}`}</span></a>}
+      {pub.other && <a class="lnk" href={pub.other.href}>{pub.other.label}<span class="vh">{forTitle}</span></a>}
+    </div>
+    {pub.abstract && (
+      <details class="pub__abs">
+        <summary>Abstract<span class="vh">{` of ${pub.title}`}</span></summary>
+        <p>{pub.abstract}</p>
+      </details>
+    )}
+  </div>
+</li>
