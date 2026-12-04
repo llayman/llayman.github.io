@@ -2,14 +2,16 @@
   "name": "hugo-scaffold",
   "private": true,
   "scripts": {
-    "dev": "hugo server --disableFastRender",
-    "build": "hugo --minify && pnpm run pagefind",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "lint": "echo 'TODO: add lint script'",
-    "pagefind": "pagefind --site public"
+    "pagefind": "pagefind --site dist"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
+    "astro": "7.4.14",
     "pagefind": "^1.4.0",
     "preact": "^10.29.8",
     "tailwindcss": "^4.3.5"
