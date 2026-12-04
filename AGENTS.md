@@ -9,7 +9,7 @@ Personal academic website: a static Astro site (plain CSS, YAML content collecti
 
 - Meet WCAG 2.2 AA in everything you add or change: meaningful `alt` text on images (`alt=""` only for decorative ones), heading levels in order, descriptive link text (never "click here"), and AA contrast in both themes in `src/styles/global.css`.
 - Work on a branch and open a PR to `main`. Push to `main` only when explicitly told to. Never base work on or target `gh-pages` or `master` — both are stale; Pages deploys from Actions on `main`.
-- Never rename, move, or delete files in `public/glu-life-quiz/` or `public/uploads/resume.pdf` — external pages link to `/glu-life-quiz/<name>` and `/uploads/resume.pdf`, and the bytes must stay identical. Adding files is fine.
+- Never rename, move, or delete files in `public/glu-life-quiz/` or `public/uploads/resume.pdf` — external pages link to `/glu-life-quiz/<name>` and `/uploads/resume.pdf`. The quiz files' bytes must stay identical; only Lucas replaces `resume.pdf`'s contents. Adding files is fine.
 
 ## Where things are
 

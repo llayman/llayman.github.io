@@ -36,6 +36,9 @@ export interface Publication {
   arxiv?: string;
   /** A `url` that is neither a DOI nor arXiv address, when the rules show it. */
   other?: Link;
+  /** A software or data project rather than a paper: a `misc` record with a project site.
+      Its entry shows the project site, with no Google Scholar link and no Copy BibTeX. */
+  software: boolean;
   abstract?: string;
   /** The record's exact text, from `@` to its closing brace. */
   raw: string;
@@ -331,6 +334,11 @@ export function arxivHref(id: string): string {
   return `https://arxiv.org/abs/${id}`;
 }
 
+/** A Google Scholar search for the exact title. Scholar has no public per-paper address to link instead. */
+export function scholarHref(title: string): string {
+  return `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${title}"`)}`;
+}
+
 // ── records to publications ──
 
 function typeGroup(bibType: string): TypeGroup {
@@ -391,6 +399,7 @@ export function toPublication(record: RawRecord): Publication {
     doi,
     arxiv,
     other,
+    software: other?.label === 'Project site',
     abstract: text('abstract'),
     raw: record.raw,
     line: record.line,

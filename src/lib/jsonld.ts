@@ -4,6 +4,7 @@ import { authorName, doiHref, arxivHref, type Publication } from './bib.ts';
 
 export interface PersonFacts {
   name: string;
+  postnominals?: string;
   email: string;
   role?: string;
   dept?: string;
@@ -19,6 +20,7 @@ export function personLd(p: PersonFacts, image: string): object {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: p.name,
+    ...(p.postnominals && { honorificSuffix: p.postnominals }),
     url: `${SITE}/`,
     image,
     email: `mailto:${p.email}`,

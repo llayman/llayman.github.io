@@ -1,11 +1,8 @@
 {
   "name": "Lucas Layman",
   "copyrightYear": 2026,
-  "cv": "/uploads/resume.pdf",
-  "source": "https://github.com/llayman/llayman.github.io",
   "nav": [
     { "id": "publications", "label": "Publications", "href": "/publications/" },
-    { "id": "courses", "label": "Courses", "href": "/courses/" },
-    { "id": "cv", "label": "CV", "href": "/uploads/resume.pdf" }
+    { "id": "courses", "label": "Courses", "href": "/courses/" }
   ]
 }
