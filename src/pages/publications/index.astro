@@ -40,35 +40,34 @@ const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math
     <ul class="publist">
       {pubs.map((pub, i) => <PublicationEntry pub={pub} showYear={i === 0 || pubs[i - 1].year !== pub.year} />)}
     </ul>
+    <script>
+      // Type chips: exactly one is pressed. A press hides the entries of other types, prints the
+      // year on the first visible entry of each year, and updates the status line. The page loads
+      // with All pressed and every entry visible, so an entry reached by its anchor is never hidden.
+      const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]')];
+      const entries = [...document.querySelectorAll<HTMLElement>('.publist > .pub')];
+      const status = document.getElementById('pub-status');
+
+      for (const chip of chips) {
+        chip.addEventListener('click', () => {
+          const filter = chip.dataset.filter;
+          for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
+          let shown = 0;
+          let lastYear = '';
+          for (const entry of entries) {
+            const visible = filter === 'all' || entry.dataset.type === filter;
+            entry.hidden = !visible;
+            if (!visible) continue;
+            shown += 1;
+            const year = entry.querySelector('.pub__yr > span');
+            if (year) {
+              year.classList.toggle('vh', year.textContent === lastYear);
+              lastYear = year.textContent ?? '';
+            }
+          }
+          if (status) status.textContent = `Showing ${shown} of ${entries.length}.`;
+        });
+      }
+    </script>
   </div>
 </Base>
-
-<script>
-  // Type chips: exactly one is pressed. A press hides the entries of other types, prints the
-  // year on the first visible entry of each year, and updates the status line. The page loads
-  // with All pressed and every entry visible, so an entry reached by its anchor is never hidden.
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]')];
-  const entries = [...document.querySelectorAll<HTMLElement>('.publist > .pub')];
-  const status = document.getElementById('pub-status');
-
-  for (const chip of chips) {
-    chip.addEventListener('click', () => {
-      const filter = chip.dataset.filter;
-      for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
-      let shown = 0;
-      let lastYear = '';
-      for (const entry of entries) {
-        const visible = filter === 'all' || entry.dataset.type === filter;
-        entry.hidden = !visible;
-        if (!visible) continue;
-        shown += 1;
-        const year = entry.querySelector('.pub__yr > span');
-        if (year) {
-          year.classList.toggle('vh', year.textContent === lastYear);
-          lastYear = year.textContent ?? '';
-        }
-      }
-      if (status) status.textContent = `Showing ${shown} of ${entries.length}.`;
-    });
-  }
-</script>
