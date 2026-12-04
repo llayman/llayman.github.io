@@ -1,5 +1,5 @@
 <!-- bmad:context -->
-<!-- Verified 2026-12-04 against 38f5529. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-04 against 2d27212. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## llayman.github.io
 
