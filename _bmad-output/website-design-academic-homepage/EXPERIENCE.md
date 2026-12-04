@@ -57,6 +57,8 @@ The top bar and footer are the same on every page. Publications and Courses add 
 | 6 | Phase 2 only. Section 03, Research: "Selected projects" | Three cards: label, title, one sentence | "All projects" |
 | 7 | Footer | Copyright line; "Source on GitHub" | |
 
+Decision (2026-12-04, Lucas): the profile panel shows four lines beside the portrait instead of office hours: "Associate Professor", "Software Engineering Program Coordinator", "Dept. of Computer Science", "UNC Wilmington". Office hours are not on the site.
+
 Email opens a message to `laymanl@uncw.edu`. The other contact button targets are the `links` in `data/authors/me.yaml`. Canvas targets are the three course addresses in the same file's `bio`. The footer source link is `https://github.com/llayman/llayman.github.io`.
 
 Block 6 and every Projects link are left out in phase 1. The page ends at block 5 and the footer, with nothing reserved for the missing section.

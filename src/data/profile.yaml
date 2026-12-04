@@ -1,6 +1,6 @@
 # Lucas's profile for the home page: the hero, contact buttons and the profile panel.
 # Checked by the `profile` collection in src/content.config.ts; the name and CV are in site.json.
-# A panel row or office hours with no value (line removed or left bare) is left out.
+# A panel row with no value (line removed or left bare) is left out.
 me:
   label: Associate Professor of Computer Science, UNC Wilmington
   research: I research human factors in software engineering and computer security, with forays into machine learning and analytics.
@@ -10,7 +10,11 @@ me:
     github: https://github.com/llayman
     orcid: https://orcid.org/0000-0002-2534-8762
     linkedin: https://www.linkedin.com/in/lucaslayman/
-  officeHours: Tuesday, 8:30 to 11:30
+  panelLines:
+    - Associate Professor
+    - Software Engineering Program Coordinator
+    - Dept. of Computer Science
+    - UNC Wilmington
   role: Associate Professor; Software Engineering Program Coordinator
   dept: Computer Science, University of North Carolina Wilmington
   room: CG 2045

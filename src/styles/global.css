@@ -87,7 +87,7 @@ html:not(.js) .themebtn { display: none; }
 .readout__head { display: flex; gap: 16px; align-items: center; padding: 16px; border-bottom: 1px solid var(--rule); }
 .readout__head img { flex: none; width: 104px; height: 104px; object-fit: cover; object-position: 50% 18%;
   border-radius: var(--radius); border: 1px solid var(--rule); color: var(--mute); font-size: 12px; }
-.readout__head p + p { font-size: 15px; margin-top: 4px; }
+.readout__lines { font-size: 15px; line-height: 1.5; }
 .kv { display: grid; grid-template-columns: 84px minmax(0, 1fr); margin: 0; }
 .kv dt, .kv dd { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-size: 14px; }
 .kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
