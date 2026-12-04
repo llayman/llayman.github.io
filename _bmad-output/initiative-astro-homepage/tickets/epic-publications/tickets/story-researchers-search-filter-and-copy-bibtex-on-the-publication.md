@@ -62,7 +62,7 @@ Live search, type chips, the status line, the empty-search box, and Copy BibTeX 
 
 ## Boundaries
 
-- Must not change: story 2's list, anchors, abstracts, and download with script off.
+- Must not change: story 2's list, anchors, and abstracts with script off.
 
 ## References
 
@@ -81,3 +81,4 @@ Live search, type chips, the status line, the empty-search box, and Copy BibTeX 
 
 - Decision (2026-12-03, Lucas): criteria drafted without a per-story review; Lucas iterates on them as the work goes.
 - When Copy BibTeX lands, add its clause to the /publications/ description that story 2 computes in src/pages/publications/index.astro (now: "N entries from Y1 to Y2. DOI, arXiv and abstract links appear where the record has them.").
+- Decision (2026-12-03, Lucas): no `publications.bib` download. The page has no download link and the site does not serve `/publications.bib`; Copy BibTeX on each entry is the citation path. Story 1.3 builds the status line with the count only.

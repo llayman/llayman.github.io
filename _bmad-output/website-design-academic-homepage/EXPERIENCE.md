@@ -23,6 +23,8 @@ Appearance is in [DESIGN.md](../design-direction-academic-homepage/DESIGN.md), w
 
 Items tagged `[ASSUMPTION]` fill a gap the approved mockups leave. Lucas has not confirmed them.
 
+Decision (2026-12-03, Lucas): no `publications.bib` download. The page has no download link and the site does not serve `/publications.bib`; Copy BibTeX on each entry is the citation path.
+
 ## Information Architecture
 
 | Surface | Address | Reached from | Purpose |
@@ -64,7 +66,7 @@ Block 6 and every Projects link are left out in phase 1. The page ends at block 
 | 1 | Top bar | As home; "Publications" marked as the current page |
 | 2 | Page head | Breadcrumb; "Publications" (the H1); a short description giving the entry count, the year range, and what each entry offers |
 | 3 | Tools | Search field; type chips with counts: All, Conference, Journal, Software & other |
-| 4 | Status line | Count shown, on the left; "Download publications.bib" on the right |
+| 4 | Status line | Count shown |
 | 5 | List | Every entry, newest first. Year column printed once per run of the same year. |
 | 6 | Footer | As home |
 
@@ -129,7 +131,6 @@ Behavior only. Appearance is in `DESIGN.md`, Components.
 | Publication entry | Home, Publications | Shows a field only when the record has it. The year is printed on the first visible entry of each year; other entries carry the year as hidden text for screen readers. Each entry's anchor is its BibTeX key. `[ASSUMPTION: the anchor.]` |
 | Copy BibTeX | Home, Publications | Copies that entry's own record from `publications.bib`, unchanged. The label reads "Copied" briefly. |
 | Abstract toggle | Publications | A native disclosure (`details`), closed by default, present only when the record has an abstract. Works without script. |
-| Download link | Publications | Downloads the same `publications.bib` the page was built from. |
 | Course entry | Courses | Static. The Canvas link appears only on entries in the current-semester group. Each entry's anchor is its course code. `[ASSUMPTION: the anchor.]` |
 | Screenshot strip | Courses | Hidden for a course with no images. Every image needs alt text describing the project shown. |
 | Project card | Home, phase 2 | Not built in phase 1. Its behavior is decided with the Projects page. |
@@ -158,7 +159,7 @@ How one `publications.bib` record becomes one entry. Lucas agreed to the link-la
 | State | Where | Treatment |
 |---|---|---|
 | First load | All pages | All content is in the HTML. Text shows at once in the system fallback font and swaps to Plex when it arrives. The theme is applied before first paint, so a dark-theme visitor never sees a light flash. |
-| Script off or failed | Publications | The full list, every link, the abstract toggles, and the `.bib` download all work. Search, chips, the count text, and Copy BibTeX are not shown, because they would do nothing. `[ASSUMPTION: hiding them.]` |
+| Script off or failed | Publications | The full list, every link, and the abstract toggles all work. Search, chips, the count text, and Copy BibTeX are not shown, because they would do nothing. `[ASSUMPTION: hiding them.]` |
 | Script off or failed | All pages | The theme follows the system setting. The theme button is not shown. `[ASSUMPTION]` |
 | Search with no matches | Publications | The list is replaced by a dashed box: the empty-search sentence and a "Clear search" button. The status line reads "No publications match." Clear empties the field, selects "All", and returns focus to the field. |
 | Chip with no matches | Publications | Same treatment. |
