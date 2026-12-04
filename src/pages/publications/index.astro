@@ -1,0 +1,30 @@
+---
+// The full publication list, built from publications.bib at build time.
+import Base from '../../layouts/Base.astro';
+import PublicationEntry from '../../components/PublicationEntry.astro';
+import { parseBib } from '../../lib/bib';
+import bibText from '../../../publications.bib?raw';
+
+const pubs = parseBib(bibText);
+const years = pubs.map((p) => p.year);
+const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math.max(...years)}. DOI, arXiv and abstract links appear where the record has them.`;
+---
+<Base
+  title="Publications, Lucas Layman"
+  description="Papers, articles, and software by Lucas Layman, with a link to each paper where one exists and BibTeX for every entry."
+  current="publications"
+>
+  <div class="pagehead">
+    <p class="crumb"><a href="/">Home</a>{' / Publications'}</p>
+    <h1>Publications</h1>
+    <p class="sub">{description}</p>
+  </div>
+  <div class="listwrap">
+    <div class="statusline">
+      <a class="lnk" href="/publications.bib" download>Download publications.bib</a>
+    </div>
+    <ul class="publist">
+      {pubs.map((pub, i) => <PublicationEntry pub={pub} showYear={i === 0 || pubs[i - 1].year !== pub.year} />)}
+    </ul>
+  </div>
+</Base>

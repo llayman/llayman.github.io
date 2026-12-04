@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #FFFFFF; stroke: #007680; }
+    text { fill: #007680; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #0B0C0E; stroke: #4DCAD6; }
+      text { fill: #4DCAD6; }
+    }
+  </style>
+  <rect x="1" y="1" width="30" height="30" rx="3" stroke-width="2"/>
+  <text x="16" y="21" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="0.5">LL</text>
+</svg>
