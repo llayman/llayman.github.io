@@ -35,4 +35,31 @@ const term = defineCollection({
   }),
 });
 
-export const collections = { courses, term };
+// Lucas's profile for the home page: one entry, `me`. The name and CV are in src/data/site.json.
+// A panel row with no value (the line removed, left bare, or "") is left out.
+const optionalText = z.preprocess((v) => (v === null || v === '' ? undefined : v), z.string().trim().min(1).optional());
+const profile = defineCollection({
+  loader: file('./src/data/profile.yaml'),
+  schema: z.object({
+    /** The label line above the name. */
+    label: z.string().min(1),
+    /** The research sentence under the name. */
+    research: z.string().min(1),
+    email: z.email(),
+    links: z.object({ scholar: z.url(), github: z.url(), orcid: z.url(), linkedin: z.url() }),
+    officeHours: optionalText,
+    role: optionalText,
+    dept: optionalText,
+    room: optionalText,
+    mailingAddress: optionalText,
+    also: optionalText,
+  }),
+});
+
+// The home page's selected publications, by BibTeX key. Checked against publications.bib when the page builds.
+const selected = defineCollection({
+  loader: file('./selected-publications.yaml'),
+  schema: z.object({}),
+});
+
+export const collections = { courses, term, profile, selected };

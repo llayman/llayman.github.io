@@ -1,6 +1,6 @@
-/* Bench: tokens, page shell, publication entry and courses page.
+/* Bench: tokens, page shell, home page, publication entry and courses page.
    Ported from the approved mockup (_bmad-output/design-direction-academic-homepage/mockups/bench-3.css);
-   DESIGN.md is the token source. Home styles join with their story. */
+   DESIGN.md is the token source. */
 
 /* ── tokens ── */
 /* Light is the default and the print theme. Dark applies on screen when the system asks
@@ -67,6 +67,43 @@ html:not(.js) .themebtn { display: none; }
 /* ── links ── */
 .lnk { font: 500 13px/1 var(--mono); color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
   background: none; border: 0; padding: 0 1px; cursor: pointer; min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; }
+
+/* ── buttons and section-end links ── */
+.btn { font: 500 13px/1 var(--mono); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 0 12px; border: 1px solid var(--ctl); border-radius: var(--radius); background: none; color: var(--ink); cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn--primary, .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.more { font: 500 13px/1 var(--mono); letter-spacing: .04em; color: var(--accent); display: inline-flex; align-items: center;
+  gap: 8px; min-height: 44px; margin-top: 10px; text-underline-offset: 3px; }
+/* The arrow is drawn, not read: an empty alternative keeps it out of the link's name. */
+.more::after { content: "→" / ""; }
+
+/* ── home: hero and profile panel ── */
+.hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; padding: 64px 0 56px; align-items: center; }
+.hero h1 { font: 600 clamp(40px, 7vw, 76px)/1 var(--sans); letter-spacing: -.03em; margin: 14px 0 22px; overflow-wrap: anywhere; }
+.lead { font-size: 20px; line-height: 1.5; max-width: 34em; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.readout { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow-wrap: anywhere; }
+.readout__head { display: flex; gap: 16px; align-items: center; padding: 16px; border-bottom: 1px solid var(--rule); }
+.readout__head img { flex: none; width: 104px; height: 104px; object-fit: cover; object-position: 50% 18%;
+  border-radius: var(--radius); border: 1px solid var(--rule); color: var(--mute); font-size: 12px; }
+.readout__head p + p { font-size: 15px; margin-top: 4px; }
+.kv { display: grid; grid-template-columns: 84px minmax(0, 1fr); margin: 0; }
+.kv dt, .kv dd { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
+.kv dt { font: 500 12px/1.75 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding-right: 0; }
+.kv a { display: inline-flex; align-items: center; min-height: 24px; text-underline-offset: 3px; }
+
+/* ── home: sections ── */
+.sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px 40px; padding: 44px 0; border-top: 1px solid var(--rule); }
+.sec__head h2 { font: 600 22px/1.2 var(--sans); letter-spacing: -.01em; margin-top: 6px; }
+.sec__head .num { color: var(--accent); }
+.termline { margin-bottom: 12px; }
+.rows li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  padding: 12px 0; border-top: 1px solid var(--rule); }
+.rows li:last-child { border-bottom: 1px solid var(--rule); }
+.rows .code { font: 500 14px/1.4 var(--mono); color: var(--accent); }
+.note { color: var(--mute); font-size: 15px; padding: 16px; border: 1px dashed var(--ctl); border-radius: var(--radius); }
 
 /* ── page head ── */
 .pagehead { padding: 56px 0 28px; overflow-wrap: anywhere; }
@@ -142,6 +179,11 @@ html:not(.js) .copy { display: none; }
   .lnk, .chip, .pub__abs summary, .foot a, .crumb a, .themebtn { min-height: 44px; }
   .pub { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .course { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 0 40px; }
+  .lead { font-size: 18px; }
+  .btn, .more, .kv a { min-height: 44px; }
+  .sec { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+  .rows li { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; }
   .course__h { grid-template-columns: minmax(0, 1fr); }
   .course__body { grid-column: 1; }
   .shots ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
