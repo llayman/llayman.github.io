@@ -83,7 +83,7 @@ publication migration described below — do **not** silence them with
 ├── publications.bib      # Source bibliography for the publications section
 ├── scripts/migrate_pubs.py   # Post-import frontmatter migration (see below)
 ├── hugoblox.yaml         # Pinned Hugo version + deploy target
-└── .github/workflows/    # CI: build, deploy, import-publications, upgrade
+└── .github/workflows/    # CI: build, checks, deploy, import-publications, upgrade
 ```
 
 ### Common edits
@@ -186,6 +186,7 @@ Deployment is automated through GitHub Actions (`.github/workflows/`):
 | --- | --- | --- |
 | `deploy.yml` | push to `main`, or manual | Builds and deploys to **GitHub Pages** |
 | `build.yml` | pull requests to `main`; called by `deploy.yml` | Reusable build job (Node 22 → pnpm install → Hugo extended `--minify` → Pagefind → upload artifact) |
+| `checks.yml` | pull requests to `astro-rebuild` and `main`, or manual | Job `site-checks` runs `pnpm check`: `astro check`, Astro build, link check of `dist/`, axe on every page in light, dark and chosen dark |
 | `import-publications.yml` | push to `main` touching `publications.bib`, or manual | Runs `academic import` and opens a PR with regenerated pages |
 | `upgrade.yml` | manual / scheduled | Upgrades HugoBlox modules |
 
