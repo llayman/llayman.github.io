@@ -54,7 +54,7 @@ Audiences are in the priority order set in the [design direction](../design-dire
 |---|---|---|---|---|
 | Current student | Lucas and the course | Canvas, the syllabus, a search for his name | Find office hours, the office, the course's Canvas page, or his email | Home: profile panel, Courses this term, Email button |
 | Prospective student (capstone, research, advising) | The department, not the person | UNCW department pages, a search | See what he teaches and studies, then write to him | Home: research sentence, selected publications; Courses page |
-| Researcher | The paper or the name | Google Scholar, a citation, a search for a paper title | Get the paper's DOI or preprint, or cite it | Publications page: search, links, Copy BibTeX |
+| Researcher | The paper or the name | Google Scholar, a citation, a search for a paper title | Get the paper's DOI or preprint, or cite it | Publications page: type chips, links, Copy BibTeX |
 | General public, potential funders | Little or nothing | A search, LinkedIn, NSAT Systems | Learn who he is and whether the record is credible | Home: research sentence, profile panel, selected publications |
 
 **Primary action.** Email, the one filled button on the home page, opening a message to `laymanl@uncw.edu` (address from Lucas, 2026-12-03). Every other link is a secondary route to a profile elsewhere or to a full list. `[ASSUMPTION: Email is the single primary action for every visitor, as the approved home mockup draws it; Lucas gave the address but did not say so in words.]`
@@ -95,7 +95,7 @@ The template's why, how, what arc is built for persuasion, and the approved dire
 | Page | Address | Phase | Purpose | Reached from | Next step it offers |
 |---|---|---|---|---|---|
 | Home | `/` | 1 | Identity, contact, and a short sample of courses and publications; projects join in phase 2 | Search, UNCW pages, Canvas, the brand link on every page | Email; the full Publications and Courses pages |
-| Publications | `/publications/` | 1 | The full list, searchable and filterable, with a citation for every entry | Top bar; home "All publications" link; Google Scholar; old per-paper addresses | DOI, arXiv, project site, Copy BibTeX, download `.bib` |
+| Publications | `/publications/` | 1 | The full list, filterable by type, with a citation for every entry | Top bar; home "All publications" link; Google Scholar; old per-paper addresses | DOI, arXiv, project site, Copy BibTeX |
 | Courses | `/courses/` | 1 | Every course taught, with its catalogue description; this semester's courses in their own group at the top | Top bar; home "All courses" link | Canvas, for the current term only |
 | Projects | `/projects/` | 2 | Full project list | Nothing in phase 1. In phase 2: top bar and the home "All projects" link | Not designed yet |
 | CV | `/uploads/resume.pdf` | 1 | The CV as a PDF; a file, not a page | Top bar "CV"; home "CV (PDF)" button | None |
@@ -104,6 +104,7 @@ The template's why, how, what arc is built for persuasion, and the approved dire
 The CV links use the existing `/uploads/resume.pdf` for now (Lucas, 2026-12-03).
 `[ASSUMPTION: a not-found page is in scope; it was not drawn.]`
 Decision (2026-12-03, Lucas): no `publications.bib` download. The page has no download link and the site does not serve `/publications.bib`; Copy BibTeX on each entry is the citation path.
+Decision (2026-12-04, Lucas): no search field on the Publications page. Visitors use the browser's own find, and the site has no text input. The type chips are the only filter.
 
 ### Addresses that already exist
 
@@ -163,7 +164,7 @@ Section-by-section order for each page is in [EXPERIENCE.md, Page Choreography](
 ```mermaid
 flowchart LR
   H["Home /<br>hero, courses this term,<br>selected publications"]
-  P["Publications /publications/<br>search, type filters,<br>full list"]
+  P["Publications /publications/<br>type filters,<br>full list"]
   C["Courses /courses/<br>one entry per course,<br>Canvas for current term"]
   V["CV<br>/uploads/resume.pdf"]
   H -->|"All publications"| P
@@ -190,8 +191,8 @@ The top bar links every page to every other page; the diagram shows only the in-
 | Home | Courses this term | Send an enrolled student to the right Canvas page in one step |
 | Home | Selected publications | Show a prospective student or funder recent work, and give a researcher a citation on the spot |
 | Home | Selected projects (phase 2) | Show a non-specialist what the research produces |
-| Publications | Page head | Tell a researcher how much is here and what each entry offers before they search |
-| Publications | Search and filters | Let a researcher who knows a title, co-author, venue, or year reach the entry in one query |
+| Publications | Page head | Tell a researcher how much is here and what each entry offers before they look through the list |
+| Publications | Type chips | Let a researcher narrow the list to one kind of work; the browser's own find covers titles, co-authors, venues, and years |
 | Publications | Entry | Give a researcher everything needed to read and cite the paper without leaving the list |
 | Courses | Page head | Tell a student this is every course Lucas has taught and that Canvas links exist only for the current term |
 | Courses | Course entry | Tell a prospective student what the course covers and what it requires |
@@ -207,7 +208,6 @@ The site states facts in Lucas's first person where a sentence is needed, and in
 | "Open in Canvas", with the course and term in the link's accessible name | A bare "Link" or a raw address |
 | "Tuesday, 8:30 to 11:30" | "In session", a colored dot, or any status with no fact behind it |
 | "No courses this term." | "Nothing to see here yet!" |
-| "No publications match that search. Try an author name, a venue, or a year." | "Oops! We couldn't find anything." |
 | Commas, a slash, or separate elements between items | Middle-dot separators |
 
 - Sentence case for headings and buttons. Uppercase appears only where the `label` style applies it.
@@ -217,7 +217,7 @@ The site states facts in Lucas's first person where a sentence is needed, and in
 
 ### Forms and conversion
 
-The site has no forms, signup, newsletter, or contact form. The only input is the publication search, which sends nothing anywhere. Contact is a `mailto:` link. The template's lead-capture and submission-feedback items do not apply. Search, filter, and copy feedback are in [EXPERIENCE.md, State Patterns](EXPERIENCE.md#state-patterns).
+The site has no forms, signup, newsletter, or contact form. There is no text input at all: the Publications page filters by type chip and has no search field (Lucas, 2026-12-04). Contact is a `mailto:` link. The template's lead-capture and submission-feedback items do not apply. Filter and copy feedback are in [EXPERIENCE.md, State Patterns](EXPERIENCE.md#state-patterns).
 
 ## Findability and page metadata
 
@@ -275,12 +275,12 @@ The approved mockups stay where they are and are linked, not copied. If a mockup
 | Mockup | Shows | Stand-in content, not decisions |
 |---|---|---|
 | [Home](../design-direction-academic-homepage/mockups/bench-3-home.html) | Hero with profile panel, courses this term, four selected publications, three project cards; "Edge cases" shows a term with no courses. Phase 1 leaves out the project cards and the top bar's Projects link. | The four selected publications, the three project blurbs, the term label "Spring 2026". The built page shows the three publications and the Fall 2026 courses listed under [Phase 1 content](#phase-1-content). |
-| [Publications](../design-direction-academic-homepage/mockups/bench-3-publications.html) | Search, type chips with counts, the list, Copy BibTeX, abstract toggle; "Edge cases" shows a search with no results | Eight entries standing in for 73 |
+| [Publications](../design-direction-academic-homepage/mockups/bench-3-publications.html) | Search, type chips with counts, the list, Copy BibTeX, abstract toggle; "Edge cases" shows a search with no results | Eight entries standing in for 73; the search field and its no-results state, which the built page leaves out |
 | [Courses](../design-direction-academic-homepage/mockups/bench-3-courses.html) | One entry per course with description, requirements, term tags, Canvas link, and the screenshot strip; "Edge cases" shows no current term | The past terms, which the built page does not list; the three courses shown, of the eleven. The mockup is one list; the built page has two groups. |
 
 All three load `bench-3.css`, `bench-3.js`, `shared.css`, `shared.js`, and `fonts/` from the same folder; the home page also loads `me.jpg`.
 
-Parts of the mockups that are scaffolding and must not be built are listed in [EXPERIENCE.md, Where the mockups are not the contract](EXPERIENCE.md#where-the-mockups-are-not-the-contract): the toolbar, the script-rendered list, the "sample entries" status text, the placeholder link targets, the generated BibTeX, and the rule that labels every record's link "Project site".
+Parts of the mockups that are scaffolding and must not be built are listed in [EXPERIENCE.md, Where the mockups are not the contract](EXPERIENCE.md#where-the-mockups-are-not-the-contract): the toolbar, the script-rendered list, the "sample entries" status text, the placeholder link targets, the generated BibTeX, the rule that labels every record's link "Project site", and the search field with its no-results box.
 
 **Not drawn.** The Projects page (phase 2), the not-found page, and any page for the CV.
 
