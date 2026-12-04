@@ -1,3 +1,8 @@
 code: CSC 242
-title: Digital Logic, Computer Organization and Assembly Language
-credits: 4
+title: Computer Organization
+description: >-
+  Topics include data representation, CPU organization, I/O memory and communication, machine-level
+  representation of programs, introduction to a modern instruction set, introduction to assembly
+  language programming.
+credits: 3
+prerequisites: 'Prerequisite: CSC 131 with a minimum grade of C and CSC 133.'
