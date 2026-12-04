@@ -20,6 +20,7 @@ Personal academic website, deployed to GitHub Pages by GitHub Actions. The live 
 
 - Use Hugo extended at the version in `hugoblox.yaml` `build.hugo_version`; CI reads it there, so bump it there.
 - `pnpm lint` is a placeholder that checks nothing. Verify with `pnpm build` (Astro), which must exit 0 and write `dist/`.
+- `pnpm check` runs the four PR checks in order (`astro check`, `astro build`, a link check of `dist/`, axe on every `dist` page in light, dark and chosen dark) and must pass before opening a PR; CI's `site-checks` job runs the same command. The first run needs `pnpm exec playwright install chromium`.
 
 ## Known pitfalls
 

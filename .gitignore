@@ -31,6 +31,10 @@ hugo_stats.json
 # Dependencies
 node_modules/
 
+# Playwright output
+test-results/
+playwright-report/
+
 # ============================================================================
 # Environment & Configuration
 # ============================================================================
