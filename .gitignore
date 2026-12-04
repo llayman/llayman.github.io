@@ -1,9 +1,9 @@
 # ============================================================================
-# Hugo and Astro Site .gitignore
+# Astro site .gitignore
 # ============================================================================
 
 # ============================================================================
-# Hugo and Astro Build Artifacts
+# Build Artifacts
 # ============================================================================
 
 # Generated site output
@@ -12,13 +12,9 @@ dist/
 # Astro generated types
 .astro/
 
-# Hugo resources (processed assets)
+# Left in old checkouts by the Hugo site, which is gone; kept ignored so they are never committed
 resources/
-
-# Hugo build lock
 .hugo_build.lock
-
-# Hugo stats
 hugo_stats.json
 
 # Auto-generated JS config
@@ -48,7 +44,7 @@ playwright-report/
 # Generated Content
 # ============================================================================
 
-# Pagefind search index
+# Left by the Hugo site's Pagefind search index
 pagefind/
 static/pagefind/
 
