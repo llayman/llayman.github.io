@@ -1,5 +1,5 @@
 {
-  "name": "hugo-scaffold",
+  "name": "llayman-github-io",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,28 +10,16 @@
     "check:types": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "check:addresses": "node scripts/check-old-addresses.mjs",
-    "check:a11y": "playwright test",
-    "lint": "echo 'TODO: add lint script'",
-    "pagefind": "pagefind --site dist"
+    "check:a11y": "playwright test"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/ibm-plex-sans": "5.3.0",
-    "@tailwindcss/cli": "^4.3.5",
-    "@tailwindcss/typography": "^0.5.20",
-    "astro": "7.4.14",
-    "pagefind": "^1.4.0",
-    "preact": "^10.29.8",
-    "tailwindcss": "^4.3.5"
+    "astro": "7.4.14"
   },
   "version": "1.0.0",
   "packageManager": "pnpm@10.14.0",
-  "description": "Academic CV starter template for Hugo Blox with Tailwind CSS v4",
-  "pnpm": {
-    "overrides": {
-      "postcss-selector-parser@<6.1.5": "^6.1.6"
-    }
-  },
+  "description": "Lucas Layman's academic homepage: a static Astro site deployed to GitHub Pages.",
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",

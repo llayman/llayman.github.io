@@ -15,3 +15,6 @@
 - source_plan: `_bmad-output/initiative-astro-homepage/tickets/epic-courses/tickets/story-students-see-every-course-taught-on-the-courses-page-plan.md`
   summary: Eight courses (SENG 201, 315, 351, 401, 459 and CSC 231, 242, 550) have no catalogue description or prerequisites, and SENG 315 and 351 have no credit hours; paste them from the UNCW catalogue into `src/content/courses/<code>.yaml`.
   evidence: catalogue.uncw.edu returns HTTP 403 to automated fetches. Titles and credits came from UNCW's program pages and the CSC 550 course page. The page shows only the fields a course has, so the entries render with code and title alone until filled. CSC 242's title follows the program page's wording and may differ from the catalogue's.
+- source_plan: `_bmad-output/initiative-astro-homepage/tickets/epic-old-addresses/tickets/story-the-astro-site-goes-live-on-main-with-hugo-removed-plan.md`
+  summary: `LICENSE.md` is the HugoBlox template's MIT license (copyright Lore Labs), though no template code remains; Lucas decides whether to replace or drop it.
+  evidence: Every other HugoBlox file was removed in story 5.2. Licensing is the owner's choice, so it was not changed.
