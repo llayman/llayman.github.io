@@ -167,6 +167,9 @@ html:not(.js) .copy { display: none; }
 .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
   border: 1px solid var(--rule); border-radius: var(--radius); }
 
+/* ── not-found page ── */
+.notfound { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 56px; }
+
 /* ── footer ── */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 0 28px;
   border-top: 1px solid var(--rule); font: 400 13px/1.6 var(--mono); color: var(--mute); }

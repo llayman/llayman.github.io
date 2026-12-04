@@ -2,7 +2,7 @@
 // The home page: hero with contact buttons and the profile panel, this term's courses, and the
 // selected publications. Profile data is src/data/profile.yaml; courses and the term come from
 // the course collections; the selected keys are in selected-publications.yaml beside publications.bib.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PublicationEntry from '../components/PublicationEntry.astro';
@@ -11,6 +11,7 @@ import site from '../data/site.json';
 import { parseBib } from '../lib/bib';
 import { groupCourses } from '../lib/courses';
 import { pickSelected } from '../lib/selected';
+import { ldJson, personLd } from '../lib/jsonld';
 import bibText from '../../publications.bib?raw';
 
 const profile = (await getEntry('profile', 'me'))?.data;
@@ -22,6 +23,9 @@ const { current } = groupCourses(courses, term.courses);
 
 const pubs = parseBib(bibText);
 const selected = pickSelected(pubs, (await getCollection('selected')).map((entry) => entry.id));
+
+const card = await getImage({ src: portrait, width: 1200, format: 'jpg' });
+const person = personLd({ name: site.name, ...profile }, new URL(card.src, Astro.site ?? 'https://llayman.github.io').href);
 
 const buttons = [
   { label: 'Google Scholar', href: profile.links.scholar },
@@ -43,6 +47,7 @@ const rows = [
   description="Lucas Layman is an Associate Professor in the Department of Computer Science at the University of North Carolina Wilmington. He researches human factors in software engineering and computer security."
   current="home"
 >
+  <script slot="head" type="application/ld+json" set:html={ldJson(person)} />
   <section class="hero" aria-labelledby="name">
     <div>
       <p class="lbl">{profile.label}</p>

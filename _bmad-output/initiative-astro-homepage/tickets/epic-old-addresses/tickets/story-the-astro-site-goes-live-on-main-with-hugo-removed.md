@@ -54,3 +54,4 @@ One cutover PR merges astro-rebuild into main, deploying through the official As
 - Decision (2026-12-03, Lucas): criteria drafted without a per-story review; Lucas iterates on them as the work goes.
 - Lucas's step: review and merge the cutover PR, then check the live site.
 - High risk: if the live check fails, revert the merge on `main` to restore the Hugo site.
+- AGENTS.md and README.md must say pnpm check runs five steps, including check:addresses (story 5.1), and that axe skips the 73 redirect pages.
