@@ -1,0 +1,108 @@
+---
+// The Bench shell every page shares: head metadata, top bar, theme, skip link and footer.
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page being viewed, marked in the top bar. */
+  current: 'home' | 'publications' | 'courses';
+}
+
+const { title, description, current } = Astro.props;
+const origin = Astro.site ?? new URL('https://llayman.github.io');
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const card = await getImage({ src: portrait, width: 1200, format: 'jpg' });
+const cardUrl = new URL(card.src, origin).href;
+const cardAlt = `Portrait of ${site.name}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:width" content={String(card.attributes.width)} />
+    <meta property="og:image:height" content={String(card.attributes.height)} />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+    <script is:inline>
+      // Runs before first paint: marks script as available and applies a stored theme.
+      // With no stored choice the CSS follows the system setting.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/" aria-current={current === 'home' ? 'page' : undefined}><span class="brand__mark" aria-hidden="true">LL</span>{site.name}</a>
+        <nav class="nav" aria-label="Site">
+          {site.nav.map((item) => (
+            <a href={item.href} aria-current={item.id === current ? 'page' : undefined}>{item.label}</a>
+          ))}
+          <button class="themebtn" type="button" id="theme-toggle">Dark theme</button>
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="foot">
+        <span>{`© ${site.copyrightYear} ${site.name}`}</span>
+        <a href={site.source}>Source on GitHub</a>
+      </footer>
+    </div>
+    <script is:inline>
+      // The theme button names the theme it switches to and remembers the choice.
+      (function () {
+        var root = document.documentElement;
+        var button = document.getElementById('theme-toggle');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        function current() {
+          return root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+        }
+        function label() {
+          button.textContent = current() === 'dark' ? 'Light theme' : 'Dark theme';
+        }
+        button.addEventListener('click', function () {
+          var next = current() === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          label();
+        });
+        systemDark.addEventListener('change', label);
+        label();
+      })();
+    </script>
+  </body>
+</html>
