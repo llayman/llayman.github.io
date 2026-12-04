@@ -33,7 +33,9 @@ const forTitle = ` for ${pub.title}`;
       {pub.doi && <a class="lnk" href={doiHref(pub.doi)}>DOI<span class="vh">{forTitle}</span></a>}
       {pub.arxiv && <a class="lnk" href={arxivHref(pub.arxiv)}>arXiv<span class="vh">{` preprint of ${pub.title}`}</span></a>}
       {pub.other && <a class="lnk" href={pub.other.href}>{pub.other.label}<span class="vh">{forTitle}</span></a>}
+      <button class="lnk copy" type="button" data-copy><span class="copy__label">Copy BibTeX</span><span class="vh">{forTitle}</span></button>
     </div>
+    <pre class="bibbox" hidden>{pub.raw}</pre>
     {pub.abstract && (
       <details class="pub__abs">
         <summary>Abstract<span class="vh">{` of ${pub.title}`}</span></summary>
@@ -42,3 +44,43 @@ const forTitle = ` for ${pub.title}`;
     )}
   </div>
 </li>
+
+<script>
+  // Copy BibTeX: copies the entry's own record, the text of its hidden box.
+  // A blocked or missing clipboard opens the box so the record can be copied by hand.
+  // The label changes for 1.6 s and a status region announces it; focus stays put.
+  const LABEL = 'Copy BibTeX';
+  const region = document.createElement('p');
+  region.className = 'vh';
+  region.setAttribute('role', 'status');
+  document.body.append(region);
+  const timers = new WeakMap<HTMLElement, number>();
+
+  function show(button: HTMLElement, text: string) {
+    const label = button.querySelector('.copy__label');
+    if (label) label.textContent = text;
+    region.textContent = '';
+    region.textContent = text;
+    clearTimeout(timers.get(button));
+    timers.set(button, window.setTimeout(() => {
+      if (label) label.textContent = LABEL;
+    }, 1600));
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-copy]');
+    const box = button?.closest('.pub')?.querySelector<HTMLElement>('.bibbox');
+    if (!button || !box) return;
+    const raw = box.textContent ?? '';
+    // A missing API throws inside the promise chain, so it reaches the failure path.
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(raw))
+      .then(
+        () => show(button, 'Copied'),
+        () => {
+          box.hidden = false;
+          show(button, 'Copy failed');
+        },
+      );
+  });
+</script>

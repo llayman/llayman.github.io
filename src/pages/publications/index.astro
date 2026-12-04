@@ -7,7 +7,7 @@ import bibText from '../../../publications.bib?raw';
 
 const pubs = parseBib(bibText);
 const years = pubs.map((p) => p.year);
-const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math.max(...years)}. DOI, arXiv and abstract links appear where the record has them.`;
+const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math.max(...years)}. Every entry has BibTeX you can copy; DOI, arXiv and abstract links appear where the record has them.`;
 ---
 <Base
   title="Publications, Lucas Layman"
