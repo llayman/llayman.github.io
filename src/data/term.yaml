@@ -1,0 +1,9 @@
+# The current term. Change the label and the course codes each semester; each code must match a
+# file in src/content/courses/, and that file's `canvas` must hold this term's Canvas address.
+# With no courses this term, leave `courses:` empty; the Courses page then leaves out the term's group.
+current:
+  label: Fall 2026
+  courses:
+    - SENG 401
+    - SENG 458
+    - SENG 459
