@@ -20,9 +20,6 @@ const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math
     <p class="sub">{description}</p>
   </div>
   <div class="listwrap">
-    <div class="statusline">
-      <a class="lnk" href="/publications.bib" download>Download publications.bib</a>
-    </div>
     <ul class="publist">
       {pubs.map((pub, i) => <PublicationEntry pub={pub} showYear={i === 0 || pubs[i - 1].year !== pub.year} />)}
     </ul>

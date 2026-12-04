@@ -83,7 +83,7 @@ The template's why, how, what arc is built for persuasion, and the approved dire
 |---|---|
 | Is this current? | The term label above the course rows |
 | Can I get the paper? | DOI, arXiv, and project links, shown only where the record has them |
-| Can I cite it? | Copy BibTeX on every entry; the `.bib` download on the Publications page |
+| Can I cite it? | Copy BibTeX on every entry |
 | Can I meet him? | Office hours and the office, CG 2045, in the profile panel |
 
 **Primary and secondary actions.** Primary: Email. Secondary, in mockup order: Google Scholar, GitHub, ORCID, LinkedIn, CV (PDF). Each home section ends with one "more" link to its full page.
@@ -99,12 +99,11 @@ The template's why, how, what arc is built for persuasion, and the approved dire
 | Courses | `/courses/` | 1 | Every course taught, with its catalogue description; this semester's courses in their own group at the top | Top bar; home "All courses" link | Canvas, for the current term only |
 | Projects | `/projects/` | 2 | Full project list | Nothing in phase 1. In phase 2: top bar and the home "All projects" link | Not designed yet |
 | CV | `/uploads/resume.pdf` | 1 | The CV as a PDF; a file, not a page | Top bar "CV"; home "CV (PDF)" button | None |
-| Bibliography file | `/publications.bib` | 1 | The file the list is built from, for download. The live site does not serve it today. | Publications "Download publications.bib" link | None |
 | Not found | `/404.html` | 1 | Catch a dead address and route to the three pages | Any broken link | Home, Publications, Courses |
 
 The CV links use the existing `/uploads/resume.pdf` for now (Lucas, 2026-12-03).
 `[ASSUMPTION: a not-found page is in scope; it was not drawn.]`
-`[ASSUMPTION: /publications.bib as the download's address.]`
+Decision (2026-12-03, Lucas): no `publications.bib` download. The page has no download link and the site does not serve `/publications.bib`; Copy BibTeX on each entry is the citation path.
 
 ### Addresses that already exist
 
@@ -164,7 +163,7 @@ Section-by-section order for each page is in [EXPERIENCE.md, Page Choreography](
 ```mermaid
 flowchart LR
   H["Home /<br>hero, courses this term,<br>selected publications"]
-  P["Publications /publications/<br>search, type filters,<br>full list, .bib download"]
+  P["Publications /publications/<br>search, type filters,<br>full list"]
   C["Courses /courses/<br>one entry per course,<br>Canvas for current term"]
   V["CV<br>/uploads/resume.pdf"]
   H -->|"All publications"| P
