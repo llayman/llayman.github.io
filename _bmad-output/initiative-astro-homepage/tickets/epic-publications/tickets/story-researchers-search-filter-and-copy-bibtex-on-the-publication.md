@@ -80,3 +80,4 @@ Live search, type chips, the status line, the empty-search box, and Copy BibTeX 
 ## Notes
 
 - Decision (2026-12-03, Lucas): criteria drafted without a per-story review; Lucas iterates on them as the work goes.
+- When Copy BibTeX lands, add its clause to the /publications/ description that story 2 computes in src/pages/publications/index.astro (now: "N entries from Y1 to Y2. DOI, arXiv and abstract links appear where the record has them.").
