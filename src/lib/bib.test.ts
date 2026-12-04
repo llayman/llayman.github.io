@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BibParseError, authorName, latexToText, parseAuthors, parseBib } from './bib.ts';
+import { BibParseError, authorName, latexToText, parseAuthors, parseBib, scholarHref } from './bib.ts';
 
 const realBib = readFileSync(new URL('../../publications.bib', import.meta.url), 'utf8');
 
@@ -67,6 +67,14 @@ test('link rules on the real bib: of 14 records with a url, 4 arXiv, 3 project s
   assert.deepEqual(counts, { arXiv: 4, project: 3, host: 2, doi: 5 });
 });
 
+test('a misc record with a project site is software; other misc records and papers are not', () => {
+  assert.equal(one('@misc{K, title={T}, year={2020}, url={https://example.org/tool/}}').software, true);
+  assert.equal(one('@misc{K, title={T}, year={2020}}').software, false);
+  assert.equal(one('@article{K, title={T}, year={2020}, url={https://example.org/x}}').software, false);
+  const software = parseBib(realBib).filter((p) => p.software).map((p) => p.key).sort();
+  assert.deepEqual(software, ['Layman2020a', 'Roden', 'Roden2019a']);
+});
+
 test('missing fields stay missing', () => {
   const pub = one('@misc{Bare, title={Only a title}, year={2004}, volume={}}');
   for (const field of ['venue', 'pages', 'doi', 'arxiv', 'other', 'abstract', 'month'] as const) {
@@ -121,4 +129,11 @@ test('the real bib: 71 records, three type groups, 34 abstracts, unique keys', (
     assert.ok(realBib.includes(p.raw), p.key);
     assert.doesNotMatch(`${p.title} ${p.venue ?? ''} ${p.abstract ?? ''}`, /[{}\\]/, p.key);
   }
+});
+
+test('the Scholar link searches for the exact title, encoded', () => {
+  assert.equal(
+    scholarHref('Cry Wolf: Toward an Experimentation Platform & "Dataset"'),
+    'https://scholar.google.com/scholar?q=%22Cry%20Wolf%3A%20Toward%20an%20Experimentation%20Platform%20%26%20%22Dataset%22%22',
+  );
 });

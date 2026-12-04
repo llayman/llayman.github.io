@@ -17,11 +17,11 @@ const chips = [
     total: pubs.filter((p) => p.type === type).length,
   })),
 ].filter((chip) => chip.total > 0);
-const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math.max(...years)}. Every entry has BibTeX you can copy; DOI, arXiv and abstract links appear where the record has them.`;
+const description = `${pubs.length} entries from ${Math.min(...years)} to ${Math.max(...years)}. Every paper has BibTeX you can copy and a Google Scholar search; DOI, arXiv, abstract and project links appear where the record has them.`;
 ---
 <Base
   title="Publications, Lucas Layman"
-  description="Papers, articles, and software by Lucas Layman, with a link to each paper where one exists and BibTeX for every entry."
+  description="Papers, articles, and software by Lucas Layman, with a link to each paper where one exists and BibTeX for every paper."
   current="publications"
 >
   <script slot="head" type="application/ld+json" set:html={ldJson(articlesLd(pubs))} />

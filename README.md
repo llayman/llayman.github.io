@@ -38,10 +38,10 @@ CI's `site-checks` job runs the same command on every PR to `main`.
 
 | Step | Command | Fails when |
 | --- | --- | --- |
-| Types and content | `pnpm check:types` (`astro check`) | a TypeScript error, or a course, term, profile, or selected-publication file breaks its schema |
+| Types and content | `pnpm check:types` (`astro check`) | a TypeScript error, or a course, term, profile, service, or selected-publication file breaks its schema |
 | Build | `pnpm build` | a page throws, such as a bad `publications.bib` record or a selected key that isn't in the bib |
 | Links | `pnpm check:links` | any internal link or `#anchor` in `dist/` is dead |
-| Old addresses | `pnpm check:addresses` | one of the 73 old `/publications/<slug>/` addresses doesn't forward to an existing entry, a quiz file or `resume.pdf` changes bytes, or a retired HugoBlox listing gets built |
+| Old addresses | `pnpm check:addresses` | one of the 73 old `/publications/<slug>/` addresses doesn't forward to an existing entry, a quiz file changes bytes, `resume.pdf` goes missing, or a retired HugoBlox listing gets built |
 | Accessibility | `pnpm check:a11y` | axe finds a WCAG 2.2 AA violation on any page in the light, dark, or chosen-dark theme. It skips the 73 old-address pages, which redirect to `/publications/` at once |
 
 The library code has unit tests too:
@@ -57,14 +57,15 @@ The library code has unit tests too:
 ├── selected-publications.yaml    # BibTeX keys of the three papers shown on the home page
 ├── public/                       # Served as-is: favicon, robots.txt, glu-life-quiz/, uploads/resume.pdf
 ├── src/
-│   ├── content.config.ts         # Zod schemas for courses, term, profile, selected publications
+│   ├── content.config.ts         # Zod schemas for courses, term, profile, service, selected publications
 │   ├── content/courses/          # One YAML file per course
 │   ├── data/
 │   │   ├── term.yaml             # Current term label and its course codes
 │   │   ├── profile.yaml          # Home page hero and profile panel
-│   │   ├── site.json             # Name, CV path, top-bar links, copyright year
+│   │   ├── service.yaml          # Home page "Recent service" list
+│   │   ├── site.json             # Name, top-bar links, copyright year
 │   │   ├── legacy-publication-slugs.json   # Old per-paper address -> BibTeX key (never regenerate)
-│   │   └── legacy-static-files.json        # SHA-256 of the 58 files external pages link to
+│   │   └── legacy-static-files.json        # SHA-256 of the 57 quiz files external pages link to
 │   ├── lib/                      # bib parser, course grouping, selected list, structured data (+ tests)
 │   ├── components/               # PublicationEntry, CourseEntry
 │   ├── layouts/Base.astro        # Shared shell: head metadata, top bar, theme, footer
@@ -93,6 +94,13 @@ entry's anchor (`/publications/#<key>`), so don't rename a key that has an old
 address in `src/data/legacy-publication-slugs.json`. `pnpm check:addresses`
 fails if one goes missing.
 
+### Update the home page's service list
+
+Edit [`src/data/service.yaml`](src/data/service.yaml): one item per role, with
+`years` ("2026", "2024–2026", or "2024–now" for a role that continues), `role`,
+and `venue`. The page shows them in the file's order, so keep the newest first.
+Part of a venue can be a link, written as `[text](https://…)`.
+
 ### Change the home page's selected publications
 
 Edit [`selected-publications.yaml`](selected-publications.yaml): one
@@ -118,10 +126,10 @@ are optional, and the page shows only what a course has. Every screenshot needs
 ### Profile, contact links, CV
 
 The hero and profile panel are in [`src/data/profile.yaml`](src/data/profile.yaml).
-The name, CV path, and copyright year are in [`src/data/site.json`](src/data/site.json).
-Only Lucas replaces the CV: overwrite `public/uploads/resume.pdf`, keeping its
-address, and update its checksum in `src/data/legacy-static-files.json` in the
-same commit.
+The name and copyright year are in [`src/data/site.json`](src/data/site.json).
+The site doesn't link to the CV, but external pages do, so it stays at
+`public/uploads/resume.pdf`. Only Lucas replaces it: overwrite the file, keeping
+its address. The checks only require that the file exists there.
 
 ---
 
@@ -141,8 +149,10 @@ GitHub Actions (Settings → Pages → Source).
 
 External pages link to these, so they are fixed:
 
-- `/glu-life-quiz/<name>` (57 files) and `/uploads/resume.pdf`: never rename,
-  move, or edit them (except Lucas replacing the CV). `pnpm check:addresses` compares their checksums.
+- `/glu-life-quiz/<name>` (57 files): never rename, move, or edit them.
+  `pnpm check:addresses` compares their checksums.
+- `/uploads/resume.pdf`: never rename, move, or delete it. Its contents change
+  when Lucas replaces the CV.
 - `/publications/<slug>/` (73 old per-paper addresses): each is generated from
   `src/data/legacy-publication-slugs.json` and forwards to `/publications/#<key>`.
 - Anything else that isn't a page reaches `/404.html`.

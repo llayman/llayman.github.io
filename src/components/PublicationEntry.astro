@@ -1,7 +1,7 @@
 ---
 // One publication entry. Shows only the fields the record has; see
 // EXPERIENCE.md, "Publication record to entry".
-import { TYPE_LABEL, arxivHref, authorName, doiHref, type Publication } from '../lib/bib';
+import { TYPE_LABEL, arxivHref, authorName, doiHref, scholarHref, type Publication } from '../lib/bib';
 
 interface Props {
   pub: Publication;
@@ -37,9 +37,14 @@ const forTitle = ` for ${pub.title}`;
       {pub.doi && <a class="lnk" href={doiHref(pub.doi)}>DOI<span class="vh">{forTitle}</span></a>}
       {pub.arxiv && <a class="lnk" href={arxivHref(pub.arxiv)}>arXiv<span class="vh">{` preprint of ${pub.title}`}</span></a>}
       {pub.other && <a class="lnk" href={pub.other.href}>{pub.other.label}<span class="vh">{forTitle}</span></a>}
-      <button class="lnk copy" type="button" data-copy><span class="copy__label">Copy BibTeX</span><span class="vh">{forTitle}</span></button>
+      {!pub.software && (
+        <Fragment>
+          <a class="lnk" href={scholarHref(pub.title)}>Google Scholar<span class="vh">{` search for ${pub.title}`}</span></a>
+          <button class="lnk copy" type="button" data-copy><span class="copy__label">Copy BibTeX</span><span class="vh">{forTitle}</span></button>
+        </Fragment>
+      )}
     </div>
-    <pre class="bibbox" hidden>{pub.raw}</pre>
+    {!pub.software && <pre class="bibbox" hidden>{pub.raw}</pre>}
     {!compact && pub.abstract && (
       <details class="pub__abs">
         <summary>Abstract<span class="vh">{` of ${pub.title}`}</span></summary>

@@ -1,22 +1,22 @@
 # Lucas's profile for the home page: the hero, contact buttons and the profile panel.
-# Checked by the `profile` collection in src/content.config.ts; the name and CV are in site.json.
-# A panel row with no value (line removed or left bare) is left out.
+# Checked by the `profile` collection in src/content.config.ts; the name is in site.json.
+# A panel row with no value (line removed or left bare) is left out, and so are bare postnominals.
 me:
-  label: Associate Professor of Computer Science, UNC Wilmington
-  research: I research human factors in software engineering and computer security, with forays into machine learning and analytics.
+  postnominals: PhD
+  label: Assoc. Prof. of CS, UNCW
+  research: I research human factors in software engineering and trust in AI. I am also an engineer who builds things.
   email: laymanl@uncw.edu
   links:
     scholar: https://scholar.google.com/citations?user=DdQxZIgAAAAJ
     github: https://github.com/llayman
     orcid: https://orcid.org/0000-0002-2534-8762
     linkedin: https://www.linkedin.com/in/lucaslayman/
-  panelLines:
+  # Role and Dept are shown one item per line. Link part of a line as in Markdown: [text](https://…).
+  role:
     - Associate Professor
-    - Software Engineering Program Coordinator
-    - Dept. of Computer Science
-    - UNC Wilmington
-  role: Associate Professor; Software Engineering Program Coordinator
-  dept: Computer Science, University of North Carolina Wilmington
-  room: CG 2045
-  mailingAddress: 601 S. College Rd., Campus Box 5935, Wilmington, NC 28403
-  also: Chief Technology Officer, NSAT Systems
+    - "[Software Engineering Program Coordinator](https://uncw.edu/seng)"
+  dept:
+    - "[Computer Science](https://uncw.edu/csc)"
+    - University of North Carolina Wilmington
+  room: Congdon Hall 2045
+  also: Chief Technology Officer, [NSAT Systems](https://nsat.ai)

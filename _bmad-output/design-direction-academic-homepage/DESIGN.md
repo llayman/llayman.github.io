@@ -213,7 +213,7 @@ One radius, 3px, on panels, cards, buttons, chips, tags, and the photo. No pills
 
 ## Components
 
-- **Top bar.** Initials mark and name on the left; Publications, Courses, Projects, CV, and the theme button on the right, set in `label`. The current page has a 2px accent underline.
+- **Top bar.** Initials mark and name on the left; Publications, Courses, Projects, and the theme button (no CV link; Lucas, 2026-12-04) on the right, set in `label`. The current page has a 2px accent underline.
 - **Buttons.** Mono text in a 1px `control` border. One primary button per page, filled with `accent`. Hover changes border and text to `accent`.
 - **Links.** Mono, `accent`, always underlined, so they never depend on color alone.
 - **Profile panel.** A `surface` box: the photo (104px square) beside office hours, then label and value rows for role, department, office address, and other affiliations.
@@ -223,7 +223,7 @@ One radius, 3px, on panels, cards, buttons, chips, tags, and the photo. No pills
 - **Filters (Publications page).** Type chips with counts. There is no search field: visitors use the browser's own find (Lucas, 2026-12-04). The selected chip inverts to `ink` on `bg`. A status line reports the number shown. The full list is in the page's HTML; the chips only hide entries, so the page still reads in full without JavaScript.
 - **Empty states.** A dashed `control` border around one sentence. One is designed: a term with no courses (the home page says "No courses this term" and the Courses page leaves out the current-semester group and shows no Canvas link).
 - **Project card.** A `surface` box with a label, a title, and one sentence.
-- **Footer.** One mono line: a copyright notice on the left and a link to the site's source on the right.
+- **Footer.** One mono line: the copyright notice. No link to the site's source (Lucas, 2026-12-04).
 - **Focus.** A 2px `accent` outline, offset 2px, on every interactive element.
 
 ## Do's and Don'ts

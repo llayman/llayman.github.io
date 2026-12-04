@@ -80,18 +80,30 @@ html:not(.js) .themebtn { display: none; }
 
 /* ── home: hero and profile panel ── */
 .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; padding: 64px 0 56px; align-items: center; }
-.hero h1 { font: 600 clamp(40px, 7vw, 76px)/1 var(--sans); letter-spacing: -.03em; margin: 14px 0 22px; overflow-wrap: anywhere; }
+/* The portrait sits beside the name and the short title line under it. The name is sized from the
+   column's width so it stays on one line beside the photo ("Lucas Layman, PhD" is about 8.5em wide). */
+.hero > div { container-type: inline-size; }
+.hero__id { display: flex; align-items: center; gap: 24px; margin: 18px 0 22px; }
+.hero__id > div { min-width: 0; }
+.hero h1 { font: 600 clamp(28px, calc((100cqi - 144px) / 8.8), 64px)/1 var(--sans); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hero__label { margin-top: 12px; }
+.hero__photo { flex: none; width: 120px; height: 120px; object-fit: cover; object-position: 50% 18%;
+  border-radius: var(--radius); border: 1px solid var(--rule); color: var(--mute); font-size: 12px; }
+/* A narrow column, where the name beside the photo would drop under 40px: the portrait sits above
+   the name, which takes the column's full width. */
+@container (max-width: 500px) {
+  .hero__id { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero__photo { width: 88px; height: 88px; }
+  .hero h1 { font-size: clamp(28px, calc(100cqi / 8.8), 64px); }
+}
 .lead { font-size: 20px; line-height: 1.5; max-width: 34em; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .readout { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow-wrap: anywhere; }
-.readout__head { display: flex; gap: 16px; align-items: center; padding: 16px; border-bottom: 1px solid var(--rule); }
-.readout__head img { flex: none; width: 104px; height: 104px; object-fit: cover; object-position: 50% 18%;
-  border-radius: var(--radius); border: 1px solid var(--rule); color: var(--mute); font-size: 12px; }
-.readout__lines { font-size: 15px; line-height: 1.5; }
 .kv { display: grid; grid-template-columns: 84px minmax(0, 1fr); margin: 0; }
 .kv dt, .kv dd { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-size: 14px; }
 .kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
 .kv dt { font: 500 12px/1.75 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding-right: 0; }
+.kv__line { display: block; }
 .kv a { display: inline-flex; align-items: center; min-height: 24px; text-underline-offset: 3px; }
 
 /* ── home: sections ── */
@@ -171,15 +183,14 @@ html:not(.js) .copy { display: none; }
 .notfound { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 56px; }
 
 /* ── footer ── */
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 0 28px;
+.foot { padding: 20px 0 28px;
   border-top: 1px solid var(--rule); font: 400 13px/1.6 var(--mono); color: var(--mute); }
-.foot a { display: inline-flex; align-items: center; min-height: 24px; }
 
 /* ── narrow: one column and 44px targets ── */
 @media (max-width: 760px) {
   .wrap { padding: 0 20px; }
   .top { padding: 6px 0; }
-  .lnk, .chip, .pub__abs summary, .foot a, .crumb a, .themebtn { min-height: 44px; }
+  .lnk, .chip, .pub__abs summary, .crumb a, .themebtn { min-height: 44px; }
   .pub { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .course { grid-template-columns: minmax(0, 1fr); }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 0 40px; }

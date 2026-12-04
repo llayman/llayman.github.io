@@ -1,7 +1,8 @@
 // Proves every address in the page plan's "Addresses that already exist" table against dist/:
 // - each of the 73 old /publications/<slug>/ addresses is a redirect page to /publications/#<key>,
 //   and that entry exists on /publications/ (the link check also follows each fallback link);
-// - the 57 quiz files and resume.pdf are served with the checksums recorded before the move;
+// - the 57 quiz files are served with the checksums recorded before the move, and resume.pdf is
+//   served at its address (its contents may change; Lucas replaces the CV);
 // - the retired HugoBlox listings and feed are not built, so they reach the not-found page.
 // Prints each failing address and exits 1.
 import { createHash } from 'node:crypto';
@@ -34,12 +35,13 @@ for (const [slug, key] of Object.entries(slugs)) {
   if (!ids.has(key)) fail(address, `/publications/ has no entry #${key}`);
 }
 
-if (Object.keys(statics).length !== 58) fail('src/data/legacy-static-files.json', `lists ${Object.keys(statics).length} files, not 58`);
+if (Object.keys(statics).length !== 57) fail('src/data/legacy-static-files.json', `lists ${Object.keys(statics).length} files, not 57`);
 for (const [address, sha256] of Object.entries(statics)) {
   const file = new URL(address.slice(1), dist);
   if (!existsSync(file)) fail(address, 'missing');
   else if (createHash('sha256').update(readFileSync(file)).digest('hex') !== sha256) fail(address, 'checksum differs from before the move');
 }
+if (!existsSync(new URL('uploads/resume.pdf', dist))) fail('/uploads/resume.pdf', 'missing');
 
 for (const address of retired) {
   if (existsSync(new URL(builtPath(address).slice(1), dist))) fail(address, 'is built; it should reach the not-found page');
@@ -47,5 +49,5 @@ for (const address of retired) {
 if (!existsSync(new URL('404.html', dist))) fail('/404.html', 'missing');
 
 for (const line of failures) console.error(line);
-console.log(`Old addresses: ${Object.keys(slugs).length} redirects, ${Object.keys(statics).length} files, ${retired.length} retired, ${failures.length} failing.`);
+console.log(`Old addresses: ${Object.keys(slugs).length} redirects, ${Object.keys(statics).length} quiz files, resume.pdf, ${retired.length} retired, ${failures.length} failing.`);
 process.exit(failures.length ? 1 : 0);

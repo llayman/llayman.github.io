@@ -29,3 +29,12 @@ test('the Person carries the profile facts and leaves out a missing role', () =>
   assert.equal('jobTitle' in ld, false);
   assert.deepEqual(ld.sameAs, Object.values(links));
 });
+
+test('the Person carries postnominals as honorificSuffix, and leaves it out when there are none', () => {
+  const links = { github: 'https://github.com/x' };
+  const withPhd = personLd({ name: 'Lucas Layman', postnominals: 'PhD', email: 'a@b.edu', links }, 'https://x/p.jpg') as Record<string, unknown>;
+  assert.equal(withPhd.honorificSuffix, 'PhD');
+  assert.equal(withPhd.name, 'Lucas Layman');
+  const without = personLd({ name: 'Lucas Layman', email: 'a@b.edu', links }, 'https://x/p.jpg') as Record<string, unknown>;
+  assert.equal('honorificSuffix' in without, false);
+});

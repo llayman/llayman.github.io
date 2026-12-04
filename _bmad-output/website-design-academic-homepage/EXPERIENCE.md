@@ -34,7 +34,7 @@ Decision (2026-12-04, Lucas): no search field on the Publications page. Visitors
 | Home | `/` | Brand link in the top bar, breadcrumb, search engines | Identity, contact, and samples |
 | Publications | `/publications/` | Top bar, home "All publications" link | Full list with type filters and citations |
 | Courses | `/courses/` | Top bar, home "All courses" link | Teaching record |
-| CV | `/uploads/resume.pdf` | Top bar "CV", home "CV (PDF)" button | A PDF file |
+| CV | `/uploads/resume.pdf` | Not linked from the site (Lucas, 2026-12-04); kept for external links | A PDF file |
 | Not found | `/404.html` | Any dead address | Route back to the three pages |
 | Old per-paper addresses | `/publications/<slug>/` | Existing links and search results | Redirect to that paper's entry on Publications |
 | Projects | `/projects/` | Phase 2; not linked in phase 1 | Not designed |
@@ -49,19 +49,24 @@ The top bar and footer are the same on every page. Publications and Courses add 
 
 | Order | Block | Contents | Ends with |
 |---|---|---|---|
-| 1 | Top bar | Brand link (initials mark and name); Publications, Courses, CV; theme button. Projects joins in phase 2. | |
-| 2 | Hero, left | Label line; name (the H1); research sentence; contact buttons: Email (primary), Google Scholar, GitHub, ORCID, LinkedIn, CV (PDF) | |
-| 3 | Hero, right: profile panel | Photo; office hours; rows for Role, Dept, Office, Email, Also. Office reads "CG 2045" followed by the mailing address. Email is the address itself as a text link that opens a message. `[ASSUMPTION: the Email row's place in the panel and the room going ahead of the mailing address; Lucas asked for both facts on the page, not for these positions.]` | |
+| 1 | Top bar | Brand link (initials mark and name); Publications, Courses; theme button. Projects joins in phase 2. | |
+| 2 | Hero, left | Portrait beside the name (the H1, "Lucas Layman, PhD") and the short title line under it; research sentence; contact buttons: Email (primary), Google Scholar, GitHub, ORCID, LinkedIn | |
+| 3 | Hero, right: profile panel | Rows for Role, Dept, Office, Email, Also. Role and Dept show one item per line, and a line can link part of its text. Office reads "Congdon Hall 2045", with no mailing address (Lucas, 2026-12-04). Email is the address itself as a text link that opens a message. | |
 | 4 | Section 01, Teaching: "Courses this term" | Term label ("Fall 2026"); one row per course with code, title, Canvas link: SENG 401, SENG 458, SENG 459 | "All courses" |
 | 5 | Section 02, Research: "Selected publications" | Three entries, newest first: year, title, authors, venue, links, Copy BibTeX. No type tag and no abstract toggle here. | "All N publications", N computed |
-| 6 | Phase 2 only. Section 03, Research: "Selected projects" | Three cards: label, title, one sentence | "All projects" |
-| 7 | Footer | Copyright line; "Source on GitHub" | |
+| 6 | Section 03, Service: "Recent service" | One row per role, in the order of `src/data/service.yaml` (newest first): years, then role and venue. Professional service only: committees and editor roles; no reviewing (Lucas, 2026-12-04). | Nothing; there is no service page |
+| 7 | Phase 2 only. Section 04, Research: "Selected projects" | Three cards: label, title, one sentence | "All projects" |
+| 8 | Footer | Copyright line only | |
 
-Decision (2026-12-04, Lucas): the profile panel shows four lines beside the portrait instead of office hours: "Associate Professor", "Software Engineering Program Coordinator", "Dept. of Computer Science", "UNC Wilmington". Office hours are not on the site.
+Decision (2026-12-04, Lucas): the portrait moves out of the profile panel into the hero (120px). Beside it is the heading "Lucas Layman, PhD", with the short title line "Assoc. Prof. of CS, UNCW" under it. When the hero column is narrower than 500px (just above and below the 760px breakpoint, and on phones), the portrait, at 88px, sits above them. The panel holds only the Role, Dept, Office, Email and Also rows. Office hours are not on the site.
 
-Email opens a message to `laymanl@uncw.edu`. The other contact button targets are the `links` in `data/authors/me.yaml`. Canvas targets are the three course addresses in the same file's `bio`. The footer source link is `https://github.com/llayman/llayman.github.io`.
+Email opens a message to `laymanl@uncw.edu`. The other contact button targets are the `links` in `data/authors/me.yaml`. Canvas targets are the three course addresses in the same file's `bio`.
 
-Block 6 and every Projects link are left out in phase 1. The page ends at block 5 and the footer, with nothing reserved for the missing section.
+Decision (2026-12-04, Lucas): no "Source on GitHub" link anywhere on the site; the footer is the copyright line alone.
+
+Decision (2026-12-04, Lucas): a "Recent service" section follows the selected publications, styled like the other two, with no page of its own. It lists professional service from 2023 on, drawn from Lucas's annual reports and activity list.
+
+Block 7 and every Projects link are left out in phase 1. The page ends at block 6 and the footer, with nothing reserved for the missing section.
 
 ### Publications
 
@@ -149,6 +154,8 @@ How one `publications.bib` record becomes one entry. Lucas agreed to the link-la
 | DOI link | Shown when the record has a `doi`, or a `url` on doi.org or dx.doi.org. Label: "DOI". |
 | arXiv link | Shown when the record has an arXiv id in `arxiv`, `arxivId`, or `eprint`, or a `url` on arxiv.org. Label: "arXiv". |
 | Other link | A `url` that is not arXiv or a DOI address is shown in two cases only. On a `misc` record it is labelled "Project site". On any other record that has no DOI it is labelled with the site's host, such as "researchgate.net". When the record has a DOI, the `url` is left out, because the DOI already leads to the publisher. |
+| Software entries | A `misc` record with a project site (today the Cry Wolf IDS Simulator, the Cry Wolf Dataset and Coastal Eco Explorer) shows only its Project site link: no Google Scholar link and no Copy BibTeX (Lucas, 2026-12-04). |
+| Google Scholar link | On every entry except software entries, after the other links (Lucas, 2026-12-04). Label: "Google Scholar". It searches Scholar for the exact title in quotes, because Scholar has no public per-paper address. |
 | What that does today | Of the 14 records with a `url`: 4 show "arXiv", 3 show "Project site", 2 show a host name (a thesis and one paper with no DOI), and 5 show nothing beyond their DOI. |
 | Type tag | Conference, Journal, or Software & other, by the record's type |
 | Missing field | The line or link is left out |
@@ -158,7 +165,7 @@ How one `publications.bib` record becomes one entry. Lucas agreed to the link-la
 | State | Where | Treatment |
 |---|---|---|
 | First load | All pages | All content is in the HTML. Text shows at once in the system fallback font and swaps to Plex when it arrives. The theme is applied before first paint, so a dark-theme visitor never sees a light flash. |
-| Script off or failed | Publications | The full list, every link, and the abstract toggles all work. Chips, the count text, and Copy BibTeX are not shown, because they would do nothing. The page description still says every entry has BibTeX you can copy (Decision 2026-12-04, Lucas: accepted). |
+| Script off or failed | Publications | The full list, every link, and the abstract toggles all work. Chips, the count text, and Copy BibTeX are not shown, because they would do nothing. The page description still says every paper has BibTeX you can copy (Decision 2026-12-04, Lucas: accepted). |
 | Script off or failed | All pages | The theme follows the system setting. The theme button is not shown. `[ASSUMPTION]` |
 | Type with no records | Publications | That type gets no chip, so no chip ever empties the list and there is no empty-list state. |
 | No courses this term | Home | The term label and rows are replaced by "No courses this term." in a dashed box. The "All courses" link stays. |
@@ -190,7 +197,7 @@ WCAG 2.2 AA on every page. Contrast figures are in `DESIGN.md`, Colors.
 - One H1 per page; heading levels in order with none skipped, as listed in the [page plan](website-design-academic-homepage.md#findability-and-page-metadata).
 - Landmarks: one `header`, one `nav` labelled "Site", one `main`, one `footer`. The profile panel is an `aside` labelled "Profile summary".
 - A skip link to the main content is the first focusable element on every page. It is hidden until focused, then appears at the top left styled as a button. `[ASSUMPTION: not in the mockups; the top bar has up to six stops before the content.]`
-- Every link's accessible name says where it goes. Repeated links (DOI, arXiv, Canvas, Copy BibTeX) include the paper title or course.
+- Every link's accessible name says where it goes. Repeated links (DOI, arXiv, Google Scholar, Canvas, Copy BibTeX) include the paper title or course.
 - Text links are underlined; nothing is identified by color alone. The current semester is named by its group heading, not by color.
 - Focus is always visible: a 2px accent outline offset by 2px.
 - Targets are at least 44px tall below 760px and at least 24px above it.
