@@ -7,7 +7,10 @@
 # ============================================================================
 
 # Generated site output
-public/
+dist/
+
+# Astro generated types
+.astro/
 
 # Hugo resources (processed assets)
 resources/
