@@ -83,6 +83,8 @@ context:
 - `dl.acm.org` returned 403, so the DOIs were checked against Crossref.
 - AGENTS.md: the leave-`public/` pitfall was dropped whole, including its `resources/` and `.hugo_build.lock` clauses. The `pnpm lint` line now names `pnpm build` as the check.
 
+- Lucas's map review (2026-12-03): he confirmed entries 1 and 2. For `Roden`, the author is corrected to "Roden, William" and the year to 2023; the key stays the same. `WilliamsL.LaymanandW.Krebs2004` is renamed `Williams2004b`, and `williams-l-laymanand-w-krebs-2004` now maps to it.
+
 ## Plan Change Log
 
 ## Review Triage Log
