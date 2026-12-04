@@ -1,0 +1,95 @@
+---
+// One publication entry. Shows only the fields the record has; see
+// EXPERIENCE.md, "Publication record to entry".
+import { TYPE_LABEL, arxivHref, authorName, doiHref, scholarHref, type Publication } from '../lib/bib';
+
+interface Props {
+  pub: Publication;
+  /** Print the year: true on the first entry of each year; the others carry it as hidden text.
+      The year is always in a span, so the type filter can move the printed year to the first visible entry. */
+  showYear: boolean;
+  /** The home page's form: an H3 title, no type tag, no abstract, and no anchor, which /publications/ owns. */
+  compact?: boolean;
+}
+
+const { pub, showYear, compact = false } = Astro.props;
+const Title = compact ? 'h3' : 'h2';
+const venueLine = [pub.venue, pub.pages && `pp. ${pub.pages}`].filter(Boolean).join(', ');
+const forTitle = ` for ${pub.title}`;
+---
+<li class="pub" id={compact ? undefined : pub.key} data-type={pub.type}>
+  <div class="pub__yr"><span class:list={[!showYear && 'vh']}>{pub.year}</span></div>
+  <div>
+    <Title class="pub__t">{pub.title}</Title>
+    {pub.authors.length > 0 && (
+      <p class="pub__m">
+        {pub.authors.map((author, i) => (
+          <Fragment>
+            {i > 0 && ', '}
+            {author.bold ? <strong>{authorName(author)}</strong> : authorName(author)}
+          </Fragment>
+        ))}
+      </p>
+    )}
+    {venueLine && <p class="pub__v">{venueLine}</p>}
+    <div class="pub__a">
+      {!compact && <span class="tag">{TYPE_LABEL[pub.type]}</span>}
+      {pub.doi && <a class="lnk" href={doiHref(pub.doi)}>DOI<span class="vh">{forTitle}</span></a>}
+      {pub.arxiv && <a class="lnk" href={arxivHref(pub.arxiv)}>arXiv<span class="vh">{` preprint of ${pub.title}`}</span></a>}
+      {pub.other && <a class="lnk" href={pub.other.href}>{pub.other.label}<span class="vh">{forTitle}</span></a>}
+      {!pub.software && (
+        <Fragment>
+          <a class="lnk" href={scholarHref(pub.title)}>Google Scholar<span class="vh">{` search for ${pub.title}`}</span></a>
+          <button class="lnk copy" type="button" data-copy><span class="copy__label">Copy BibTeX</span><span class="vh">{forTitle}</span></button>
+        </Fragment>
+      )}
+    </div>
+    {!pub.software && <pre class="bibbox" hidden>{pub.raw}</pre>}
+    {!compact && pub.abstract && (
+      <details class="pub__abs">
+        <summary>Abstract<span class="vh">{` of ${pub.title}`}</span></summary>
+        <p>{pub.abstract}</p>
+      </details>
+    )}
+  </div>
+</li>
+
+<script>
+  // Copy BibTeX: copies the entry's own record, the text of its hidden box.
+  // A blocked or missing clipboard opens the box so the record can be copied by hand.
+  // The label changes for 1.6 s and a status region announces it; focus stays put.
+  const LABEL = 'Copy BibTeX';
+  const region = document.createElement('p');
+  region.className = 'vh';
+  region.setAttribute('role', 'status');
+  document.body.append(region);
+  const timers = new WeakMap<HTMLElement, number>();
+
+  function show(button: HTMLElement, text: string) {
+    const label = button.querySelector('.copy__label');
+    if (label) label.textContent = text;
+    region.textContent = '';
+    region.textContent = text;
+    clearTimeout(timers.get(button));
+    timers.set(button, window.setTimeout(() => {
+      if (label) label.textContent = LABEL;
+    }, 1600));
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-copy]');
+    const box = button?.closest('.pub')?.querySelector<HTMLElement>('.bibbox');
+    if (!button || !box) return;
+    const raw = box.textContent ?? '';
+    // A missing API throws inside the promise chain, so it reaches the failure path.
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(raw))
+      .then(
+        () => show(button, 'Copied'),
+        () => {
+          box.hidden = false;
+          show(button, 'Copy failed');
+        },
+      );
+  });
+</script>

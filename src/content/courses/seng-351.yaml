@@ -1,0 +1,9 @@
+code: SENG 351
+title: Applied Software Security
+description: >-
+  Introduction to the development of secure software applications. Consideration of software
+  vulnerability analysis, secure programming best practices, overflows, input sanitization, password
+  security, command injection, database development, and web application development and
+  vulnerabilities. Design, analysis, and implementation of a secure web application.
+credits: 3
+prerequisites: 'Prerequisite: CSC 231 with a grade of C or better, or CYBR 251 with a grade of C or better.'

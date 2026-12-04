@@ -1,0 +1,8 @@
+code: CSC 231
+title: Introduction to Data Structures
+description: >-
+  Second course in the CSC 131–231–331 sequence. Topics include the study of basic data structures
+  and their applications: lists and trees; searching and sorting algorithms; hashing; and analysis
+  and design of efficient algorithms.
+credits: 4
+prerequisites: 'Prerequisite: CSC 131 with a grade of C (2.0) or better. Corequisite: CSC 133.'

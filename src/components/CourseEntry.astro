@@ -1,0 +1,37 @@
+---
+// One course on the Courses page; see EXPERIENCE.md, Courses. Shows only the fields the course has.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { courseAnchor } from '../lib/courses';
+
+interface Props {
+  course: CollectionEntry<'courses'>['data'];
+  /** The current term's label, given only for courses in the current-term group: they carry the Canvas link. */
+  termLabel?: string;
+}
+
+const { course, termLabel } = Astro.props;
+const credits = course.credits && `${course.credits} credit ${course.credits === 1 ? 'hour' : 'hours'}.`;
+const req = [credits, course.prerequisites].filter(Boolean).join(' ');
+const shots = course.screenshots ?? [];
+---
+<li class="course" id={courseAnchor(course.code)}>
+  <h3 class="course__h"><span class="code">{course.code}</span> <span class="course__t">{course.title}</span></h3>
+  <div class="course__body">
+    {course.description && <p class="desc">{course.description}</p>}
+    {req && <p class="req">{req}</p>}
+    {termLabel && course.canvas && (
+      <a class="lnk" href={course.canvas}>Open in Canvas<span class="vh">{`: ${course.code}, ${termLabel}`}</span></a>
+    )}
+    {shots.length > 0 && (
+      <div class="shots">
+        <p class="lbl">Student projects</p>
+        <ul>
+          {shots.map((shot) => (
+            <li><Image src={shot.src} alt={shot.alt} widths={[320, 640]} sizes="(max-width: 760px) 50vw, 210px" /></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</li>

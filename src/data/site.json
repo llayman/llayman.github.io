@@ -1,0 +1,8 @@
+{
+  "name": "Lucas Layman",
+  "copyrightYear": 2026,
+  "nav": [
+    { "id": "publications", "label": "Publications", "href": "/publications/" },
+    { "id": "courses", "label": "Courses", "href": "/courses/" }
+  ]
+}

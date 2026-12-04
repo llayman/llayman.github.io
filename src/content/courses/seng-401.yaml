@@ -1,0 +1,10 @@
+code: SENG 401
+title: Software Construction
+description: >-
+  Study and practice of contemporary software engineering tools and techniques for the design,
+  implementation, and testing of software systems. Students learn continuous integration,
+  cloud-based systems, and best practices in system verification and validation. A group software
+  project is required.
+credits: 3
+prerequisites: 'Prerequisites: SENG 201 with a grade of C or higher and CSC 231 with a grade of C or higher. Corequisite or prerequisite: CSC 355.'
+canvas: https://uncw.instructure.com/courses/109511

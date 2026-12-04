@@ -1,0 +1,31 @@
+---
+// One page per old Hugo per-paper address, /publications/<slug>/, generated from the old-address
+// map. Each forwards to the paper's entry on /publications/ without a click; if the redirect
+// can't run, the page shows the paper's title as a link to the same place. Not indexed.
+import Base from '../../layouts/Base.astro';
+import { parseBib } from '../../lib/bib';
+import legacy from '../../data/legacy-publication-slugs.json';
+import bibText from '../../../publications.bib?raw';
+
+export function getStaticPaths() {
+  const pubs = new Map(parseBib(bibText).map((p) => [p.key, p]));
+  return Object.entries(legacy as Record<string, string>).map(([slug, key]) => {
+    const pub = pubs.get(key);
+    if (!pub) throw new Error(`src/data/legacy-publication-slugs.json: "${slug}": "${key}" is not a key in publications.bib`);
+    return { params: { slug }, props: { key, title: pub.title } };
+  });
+}
+
+const { key, title } = Astro.props;
+const target = `/publications/#${key}`;
+---
+<Base title={`${title}, Lucas Layman`} noindex>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </Fragment>
+  <div class="pagehead">
+    <p class="crumb">Now on the Publications page</p>
+    <h1><a href={target}>{title}</a></h1>
+  </div>
+</Base>

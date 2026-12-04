@@ -1,0 +1,10 @@
+code: SENG 201
+title: Software Engineering Fundamentals
+description: >-
+  Introduction to the basic skills of software engineering. Students learn version control, program
+  verification techniques, flow analyses, formal code documentation, software diagramming, and the
+  software lifecycle. Students learn information literacy practices relevant to software
+  implementation. Coursework focuses on the relation between software tools and operating system
+  concepts in Linux. Group work is required.
+credits: 3
+prerequisites: 'Prerequisite: CSC 131 with a grade of C or higher. Corequisite or prerequisite: CSC 231.'

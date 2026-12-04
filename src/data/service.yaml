@@ -1,0 +1,32 @@
+# Recent professional service for the home page's "Recent service" section: committees and
+# editor roles only. Listed in the order written here, so keep it newest first.
+# Checked by the `service` collection in src/content.config.ts.
+#   years: "2026", "2024–2026", or "2024–now" for a role that continues
+#   role:  the position held
+#   venue: the conference, journal or agency; part of it can be a link, as in Markdown: [text](https://…)
+recent:
+  items:
+    - years: "2027"
+      role: Program Committee
+      venue: ASE 2027 Research Track
+    - years: "2026"
+      role: Guest Editor
+      venue: IEEE Computer special issue on “The Future of Software Engineering in an AI-Native World”
+    - years: "2026"
+      role: Technical Program Committee
+      venue: ESEM 2026
+    - years: "2025"
+      role: Technical Program Committee
+      venue: ESEM 2025
+    - years: "2024–now"
+      role: Associate Editor
+      venue: Automated Software Engineering (Springer)
+    - years: "2024"
+      role: Emerging Results co-chair
+      venue: ESEM 2024
+    - years: "2023"
+      role: Organizing Committee
+      venue: Empirical Software Engineering International Week (ESEIW 2023)
+    - years: "2023"
+      role: Committee Member
+      venue: International Doctoral Symposium on Empirical Software Engineering (IDoESE 2023)

@@ -142,10 +142,6 @@ components:
     selected-background: '{colors.ink-dark}'
     selected-color: '{colors.bg-dark}'
     min-height: 40px
-  search:
-    background: '{colors.surface-dark}'
-    border: '1px solid {colors.control-dark}'
-    min-height: 40px
   card:
     background: '{colors.surface-dark}'
     border: '1px solid {colors.rule-dark}'
@@ -167,13 +163,13 @@ The theme follows the visitor's system setting. A text button in the top bar swi
 | Role | Dark | Light | Use |
 |---|---|---|---|
 | `bg` | `#0B0C0E` | `#F6F6F3` | Page background |
-| `surface` | `#131518` | `#FFFFFF` | Profile panel, project cards, search field |
+| `surface` | `#131518` | `#FFFFFF` | Profile panel, project cards, the BibTeX box shown when copying fails |
 | `rule` | `#2A2D33` | `#D5D6D1` | Hairlines between rows and sections; panel and card borders |
 | `ink` | `#F2F3F5` | `#15171A` | Body text and headings |
 | `ink-mute` | `#A4A9B3` | `#555A63` | Labels, venues, descriptions, footer |
 | `accent` | `#4DCAD6` | `#007680` | Links, course codes, section numbers, primary button fill, focus ring |
 | `on-accent` | `#0B0C0E` | `#FFFFFF` | Text on the primary button |
-| `control` | `#6B7079` | `#7C828D` | Borders of buttons, chips, and inputs |
+| `control` | `#6B7079` | `#7C828D` | Borders of buttons and chips |
 
 The accent is UNCW teal, at Lucas's request. Light theme uses the university's current brand teal, `#007680`. Dark theme uses a lighter tint of the same hue, `#4DCAD6`, because the brand value is only about 3.6:1 on the near-black background. It is never used for body text or large fills other than the one primary button.
 
@@ -205,7 +201,7 @@ Two families, both open-licensed: IBM Plex Sans for reading and IBM Plex Mono fo
 - Every home-page section is a two-column grid: a 200px column holding a numbered label and the section title, and the content beside it. Sections are separated by a hairline and 44px of padding.
 - The home-page hero is two columns: name, one-sentence research summary, and contact buttons on the left; the profile panel on the right.
 - List rows (courses, publications) are grids with a fixed mono column on the left (course code or year) and the text on the right. A publication's year is printed once per run of entries from the same year.
-- Below 760px everything becomes one column, and every button, chip, link, and input is at least 44px tall.
+- Below 760px everything becomes one column, and every button, chip, and link is at least 44px tall.
 
 ## Elevation & Depth
 
@@ -213,21 +209,21 @@ Flat. Depth comes from two tones (`bg` and `surface`) and 1px borders. No shadow
 
 ## Shapes
 
-One radius, 3px, on panels, cards, buttons, chips, tags, inputs, and the photo. No pills and no circles.
+One radius, 3px, on panels, cards, buttons, chips, tags, and the photo. No pills and no circles.
 
 ## Components
 
-- **Top bar.** Initials mark and name on the left; Publications, Courses, Projects, CV, and the theme button on the right, set in `label`. The current page has a 2px accent underline.
+- **Top bar.** Initials mark and name on the left; Publications, Courses, Projects, and the theme button (no CV link; Lucas, 2026-12-04) on the right, set in `label`. The current page has a 2px accent underline.
 - **Buttons.** Mono text in a 1px `control` border. One primary button per page, filled with `accent`. Hover changes border and text to `accent`.
 - **Links.** Mono, `accent`, always underlined, so they never depend on color alone.
 - **Profile panel.** A `surface` box: the photo (104px square) beside office hours, then label and value rows for role, department, office address, and other affiliations.
 - **Course row (home).** Course code in `accent` mono, title, and a Canvas link, for the current term only.
 - **Course entry (Courses page).** Code, title (19px, otherwise as `entry-title`), catalogue description in `ink-mute`, and a mono line with credit hours and prerequisites. The page has two groups, each under a `section-title` heading: the current semester's courses, then "Previous courses". An entry in the current-semester group ends with a Canvas link. There are no term tags, and past terms are not listed. An optional strip of student-project screenshots (16:10, three across, two when narrow) can sit below.
 - **Publication entry.** Year, title, authors, venue, then a row holding a type tag and only the links the record has (DOI, arXiv, project site), ending with Copy BibTeX, whose label reads "Copied" for a moment after use. An Abstract toggle appears only when the record has an abstract.
-- **Filters (Publications page).** A search field and type chips with counts. There is no single-key shortcut to the search field. The selected chip inverts to `ink` on `bg`. A status line reports the number shown, and a link downloads the `.bib` file. The full list is in the page's HTML; search and filters only hide entries, so the page still reads in full without JavaScript.
-- **Empty states.** A dashed `control` border around one sentence and, for search, a Clear button. Two are designed: a search with no matches, and a term with no courses (the home page says "No courses this term" and the Courses page leaves out the current-semester group and shows no Canvas link).
+- **Filters (Publications page).** Type chips with counts. There is no search field: visitors use the browser's own find (Lucas, 2026-12-04). The selected chip inverts to `ink` on `bg`. A status line reports the number shown. The full list is in the page's HTML; the chips only hide entries, so the page still reads in full without JavaScript.
+- **Empty states.** A dashed `control` border around one sentence. One is designed: a term with no courses (the home page says "No courses this term" and the Courses page leaves out the current-semester group and shows no Canvas link).
 - **Project card.** A `surface` box with a label, a title, and one sentence.
-- **Footer.** One mono line: a copyright notice on the left and a link to the site's source on the right.
+- **Footer.** One mono line: the copyright notice. No link to the site's source (Lucas, 2026-12-04).
 - **Focus.** A 2px `accent` outline, offset 2px, on every interactive element.
 
 ## Do's and Don'ts

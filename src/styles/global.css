@@ -1,0 +1,211 @@
+/* Bench: tokens, page shell, home page, publication entry and courses page.
+   Ported from the approved mockup (_bmad-output/design-direction-academic-homepage/mockups/bench-3.css);
+   DESIGN.md is the token source. */
+
+/* ── tokens ── */
+/* Light is the default and the print theme. Dark applies on screen when the system asks
+   for it and no light choice is stored, or when dark is chosen. */
+:root {
+  --bg: #F6F6F3; --surface: #FFFFFF; --rule: #D5D6D1; --ink: #15171A; --mute: #555A63;
+  --accent: #007680; --on-accent: #FFFFFF; --ctl: #7C828D;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius: 3px;
+  color-scheme: light;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0C0E; --surface: #131518; --rule: #2A2D33; --ink: #F2F3F5; --mute: #A4A9B3;
+    --accent: #4DCAD6; --on-accent: #0B0C0E; --ctl: #6B7079;
+    color-scheme: dark;
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #0B0C0E; --surface: #131518; --rule: #2A2D33; --ink: #F2F3F5; --mute: #A4A9B3;
+    --accent: #4DCAD6; --on-accent: #0B0C0E; --ctl: #6B7079;
+    color-scheme: dark;
+  }
+}
+/* Accent: UNCW teal (#007680) in light; a lighter tint of the same hue in dark. */
+
+/* ── base ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); font: 400 100%/1.55 var(--sans);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+a { color: inherit; }
+:where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+:where(ul) { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+/* Components below set display, which would override the hidden attribute. */
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Skip link: kept at full size above the top edge, so it never shrinks a target, and shown at the top left on focus. */
+.skip { position: absolute; top: 8px; left: 8px; z-index: 10; transform: translateY(calc(-100% - 16px));
+  font: 500 13px/1 var(--mono); display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--ctl); border-radius: var(--radius); text-decoration: none; }
+.skip:focus { transform: none; }
+
+/* ── top bar ── */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px;
+  min-height: 56px; border-bottom: 1px solid var(--rule); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; min-height: 44px; }
+.brand__mark { font: 500 12px/1 var(--mono); padding: 5px 6px; border: 1px solid var(--ctl); border-radius: var(--radius); color: var(--accent); }
+.nav { display: flex; gap: 4px 22px; flex-wrap: wrap; }
+.nav a { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  color: var(--mute); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.themebtn { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); background: none;
+  border: 1px solid var(--ctl); border-radius: var(--radius); min-height: 32px; padding: 0 10px; cursor: pointer; align-self: center; }
+.themebtn:hover { color: var(--ink); border-color: var(--accent); }
+html:not(.js) .themebtn { display: none; }
+
+/* ── links ── */
+.lnk { font: 500 13px/1 var(--mono); color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+  background: none; border: 0; padding: 0 1px; cursor: pointer; min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; }
+
+/* ── buttons and section-end links ── */
+.btn { font: 500 13px/1 var(--mono); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 0 12px; border: 1px solid var(--ctl); border-radius: var(--radius); background: none; color: var(--ink); cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn--primary, .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.more { font: 500 13px/1 var(--mono); letter-spacing: .04em; color: var(--accent); display: inline-flex; align-items: center;
+  gap: 8px; min-height: 44px; margin-top: 10px; text-underline-offset: 3px; }
+/* The arrow is drawn, not read: an empty alternative keeps it out of the link's name. */
+.more::after { content: "→" / ""; }
+
+/* ── home: hero and profile panel ── */
+.hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; padding: 64px 0 56px; align-items: center; }
+/* The portrait sits beside the name and the short title line under it. The name is sized from the
+   column's width so it stays on one line beside the photo ("Lucas Layman, PhD" is about 8.5em wide). */
+.hero > div { container-type: inline-size; }
+.hero__id { display: flex; align-items: center; gap: 24px; margin: 18px 0 22px; }
+.hero__id > div { min-width: 0; }
+.hero h1 { font: 600 clamp(28px, calc((100cqi - 144px) / 8.8), 64px)/1 var(--sans); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hero__label { margin-top: 12px; }
+.hero__photo { flex: none; width: 120px; height: 120px; object-fit: cover; object-position: 50% 18%;
+  border-radius: var(--radius); border: 1px solid var(--rule); color: var(--mute); font-size: 12px; }
+/* A narrow column, where the name beside the photo would drop under 40px: the portrait sits above
+   the name, which takes the column's full width. */
+@container (max-width: 500px) {
+  .hero__id { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero__photo { width: 88px; height: 88px; }
+  .hero h1 { font-size: clamp(28px, calc(100cqi / 8.8), 64px); }
+}
+.lead { font-size: 20px; line-height: 1.5; max-width: 34em; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.readout { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow-wrap: anywhere; }
+.kv { display: grid; grid-template-columns: 84px minmax(0, 1fr); margin: 0; }
+.kv dt, .kv dd { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.kv dt:last-of-type, .kv dd:last-of-type { border-bottom: 0; }
+.kv dt { font: 500 12px/1.75 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding-right: 0; }
+.kv__line { display: block; }
+.kv a { display: inline-flex; align-items: center; min-height: 24px; text-underline-offset: 3px; }
+
+/* ── home: sections ── */
+.sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px 40px; padding: 44px 0; border-top: 1px solid var(--rule); }
+.sec__head h2 { font: 600 22px/1.2 var(--sans); letter-spacing: -.01em; margin-top: 6px; }
+.sec__head .num { color: var(--accent); }
+.termline { margin-bottom: 12px; }
+.rows li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  padding: 12px 0; border-top: 1px solid var(--rule); }
+.rows li:last-child { border-bottom: 1px solid var(--rule); }
+.rows .code { font: 500 14px/1.4 var(--mono); color: var(--accent); }
+.note { color: var(--mute); font-size: 15px; padding: 16px; border: 1px dashed var(--ctl); border-radius: var(--radius); }
+
+/* ── page head ── */
+.pagehead { padding: 56px 0 28px; overflow-wrap: anywhere; }
+.pagehead h1 { font: 600 clamp(34px, 5vw, 52px)/1.05 var(--sans); letter-spacing: -.025em; margin: 12px 0 14px; }
+.pagehead p.sub { color: var(--mute); max-width: 44em; }
+.crumb { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.crumb a { display: inline-flex; align-items: center; min-height: 24px; text-underline-offset: 3px; }
+
+/* ── publication list ── */
+.listwrap { padding-bottom: 48px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; min-height: 40px; padding: 0 12px;
+  background: none; color: var(--mute); border: 1px solid var(--ctl); border-radius: var(--radius); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.statusline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-bottom: 6px; }
+#pub-status { font: 400 13px/1.5 var(--mono); color: var(--mute); }
+/* The list carries the bottom rule, so the last visible entry keeps it while chips hide others. */
+.publist { border-bottom: 1px solid var(--rule); }
+/* Chips and the count need script, so they are not shown without it. */
+html:not(.js) :is(.chips, .statusline) { display: none; }
+
+/* ── publication entry ── */
+.pub { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule);
+  scroll-margin-top: 16px; overflow-wrap: anywhere; }
+.pub__yr { font: 500 14px/1.7 var(--mono); color: var(--mute); }
+.pub__t { font: 500 17px/1.4 var(--sans); max-width: 46em; }
+.pub__m { font-size: 15px; margin-top: 4px; }
+.pub__m strong { font-weight: 600; }
+.pub__v { font-size: 15px; color: var(--mute); }
+.pub__a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+.tag { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute);
+  padding: 4px 6px; border: 1px solid var(--rule); border-radius: var(--radius); }
+.pub__abs { margin-top: 8px; font-size: 15px; }
+.pub__abs summary { font: 500 13px/1 var(--mono); color: var(--accent); cursor: pointer; min-height: 24px; display: inline-flex; align-items: center; }
+.pub__abs p { margin-top: 8px; color: var(--mute); max-width: 68ch; }
+/* The record shown for copying by hand when the clipboard is blocked: mono-data on a surface box. */
+.bibbox { font: 500 14px/1.7 var(--mono); color: var(--ink); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); margin: 8px 0 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+/* Copy BibTeX needs script, so it is not shown without it. */
+html:not(.js) .copy { display: none; }
+
+/* ── label ── */
+.lbl { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+/* ── courses page ── */
+.cgroup + .cgroup { margin-top: 40px; }
+.cgroup__h { font: 600 22px/1.2 var(--sans); letter-spacing: -.01em; margin-bottom: 14px; }
+.cgroup ul { border-bottom: 1px solid var(--rule); }
+/* The heading holds code and title; it spans both columns so the code keeps its left column. */
+.course { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; border-top: 1px solid var(--rule);
+  scroll-margin-top: 16px; overflow-wrap: anywhere; }
+.course__h { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; font-weight: 500; }
+.course .code { font: 500 14px/1.9 var(--mono); color: var(--accent); }
+.course__t { font: 500 19px/1.35 var(--sans); }
+.course__body { grid-column: 2; }
+.course .desc { color: var(--mute); max-width: 68ch; margin-top: 6px; font-size: 15px; }
+.course .req { font: 400 13px/1.6 var(--mono); color: var(--mute); max-width: 68ch; margin-top: 8px; }
+.course .lnk { margin-top: 10px; }
+.shots { margin-top: 18px; }
+.shots ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; max-width: 640px; border: 0; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+  border: 1px solid var(--rule); border-radius: var(--radius); }
+
+/* ── not-found page ── */
+.notfound { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 56px; }
+
+/* ── footer ── */
+.foot { padding: 20px 0 28px;
+  border-top: 1px solid var(--rule); font: 400 13px/1.6 var(--mono); color: var(--mute); }
+
+/* ── narrow: one column and 44px targets ── */
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  .top { padding: 6px 0; }
+  .lnk, .chip, .pub__abs summary, .crumb a, .themebtn { min-height: 44px; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .course { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 0 40px; }
+  .lead { font-size: 18px; }
+  .btn, .more, .kv a { min-height: 44px; }
+  .sec { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+  .rows li { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; }
+  .course__h { grid-template-columns: minmax(0, 1fr); }
+  .course__body { grid-column: 1; }
+  .shots ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pagehead { padding: 32px 0 20px; }
+}
+
+/* ── print: plain text in the light theme ── */
+@media print {
+  .skip, .themebtn, .copy, .chips, .statusline { display: none; }
+  .nav a[aria-current] { box-shadow: none; }
+}

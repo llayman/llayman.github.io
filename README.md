@@ -1,12 +1,10 @@
 # llayman.github.io
 
-Personal academic website of Lucas Layman, built with [Hugo](https://gohugo.io/)
-and the [HugoBlox](https://hugoblox.com/) `academic-cv` theme (loaded as a Hugo
-Module). Content is plain Markdown/YAML; the site is built to static HTML and
-deployed to GitHub Pages via GitHub Actions.
+Personal academic website of Lucas Layman, built with [Astro](https://astro.build/)
+as a static site and deployed to GitHub Pages by GitHub Actions. Three pages
+(Home, Publications, Courses) and a not-found page, in the Bench design.
 
-This README covers how to **compile, build, and maintain** the site. It is the
-working documentation for this repository — not a theme showcase.
+This README covers how to **run, check, edit, and deploy** the site.
 
 ---
 
@@ -14,52 +12,40 @@ working documentation for this repository — not a theme showcase.
 
 | Tool | Version | Notes |
 | --- | --- | --- |
-| **Hugo (extended)** | `0.162.0`+ | Pinned for CI in [`hugoblox.yaml`](hugoblox.yaml) (`build.hugo_version`). Must be the **extended** build (Tailwind/asset pipeline). |
-| **Go** | 1.19+ | Required to resolve the theme, which is a Hugo Module (see [`go.mod`](go.mod)). |
-| **Node.js** | 22+ | Drives Tailwind CSS v4 and Pagefind search. CI uses Node 22. |
-| **pnpm** | 10+ | Package manager (`packageManager` in [`package.json`](package.json)). `npm` works as a fallback. |
-| **Python** | 3.x + PyYAML | Only needed for the publication maintenance script ([`scripts/migrate_pubs.py`](scripts/migrate_pubs.py)). |
-
-> Hugo ≥ 0.161 requires the `@tailwindcss/cli` npm package — it is already in
-> `package.json`, so a normal install covers it.
+| **Node.js** | 24 | CI uses Node 24. |
+| **pnpm** | 10+ | Package manager (`packageManager` in [`package.json`](package.json)). |
 
 ---
 
 ## Local development
 
 ```bash
-# 1. Install Node dependencies (Tailwind, Pagefind, Preact)
-pnpm install            # or: npm install
-
-# 2. Start the live-reload dev server at http://localhost:1313
-pnpm dev                # alias for: hugo server --disableFastRender
-
-# 3. Produce a full production build into ./public
-pnpm build              # alias for: hugo --minify && pnpm run pagefind
+pnpm install                              # dependencies
+pnpm dev                                  # live-reload server at http://localhost:4321
+pnpm build                                # static site into ./dist
+pnpm preview                              # serve ./dist locally
 ```
 
-The npm scripts are defined in [`package.json`](package.json):
-
-| Script | Command | Purpose |
-| --- | --- | --- |
-| `pnpm dev` | `hugo server --disableFastRender` | Local preview with live reload |
-| `pnpm build` | `hugo --minify && pnpm run pagefind` | Production build + search index |
-| `pnpm pagefind` | `pagefind --site public` | (Re)build the Pagefind search index over `./public` |
-
-For a quick build without the search index, just run `hugo` (or `hugo --minify`).
-The HugoBlox CLI equivalents `npx hugoblox dev` / `npx hugoblox build` also work.
-
-### Verifying a clean build
-
-The build should complete with **zero `WARN` lines**. To check:
+## Checking a change
 
 ```bash
-hugo 2>&1 | grep -i warn
+pnpm exec playwright install chromium     # once, for the accessibility check
+pnpm check
 ```
 
-If you see legacy-publication / `doi` / `url_pdf` deprecation warnings, run the
-publication migration described below — do **not** silence them with
-`ignoreLogs`.
+`pnpm check` runs the five PR checks in order and must pass before a PR is opened.
+CI's `site-checks` job runs the same command on every PR to `main`.
+
+| Step | Command | Fails when |
+| --- | --- | --- |
+| Types and content | `pnpm check:types` (`astro check`) | a TypeScript error, or a course, term, profile, service, or selected-publication file breaks its schema |
+| Build | `pnpm build` | a page throws, such as a bad `publications.bib` record or a selected key that isn't in the bib |
+| Links | `pnpm check:links` | any internal link or `#anchor` in `dist/` is dead |
+| Old addresses | `pnpm check:addresses` | one of the 73 old `/publications/<slug>/` addresses doesn't forward to an existing entry, a quiz file changes bytes, `resume.pdf` goes missing, or a retired HugoBlox listing gets built |
+| Accessibility | `pnpm check:a11y` | axe finds a WCAG 2.2 AA violation on any page in the light, dark, or chosen-dark theme. It skips the 73 old-address pages, which redirect to `/publications/` at once |
+
+The library code has unit tests too:
+`node --test --experimental-strip-types src/lib/*.test.ts`.
 
 ---
 
@@ -67,165 +53,106 @@ publication migration described below — do **not** silence them with
 
 ```
 .
-├── config/_default/      # Site configuration (split by concern)
-│   ├── hugo.yaml         #   core Hugo settings
-│   ├── params.yaml       #   theme params: identity, theme, footer, SEO, etc.
-│   ├── menus.yaml        #   top navigation
-│   ├── languages.yaml    #   language/i18n
-│   └── module.yaml       #   Hugo Module (theme) wiring
-├── content/
-│   ├── _index.md         # Home page (landing blocks: bio, etc.)
-│   └── publications/     # One folder per paper (page bundle): index.md + cite.bib
-├── data/authors/me.yaml  # Author profile: name, role, bio, affiliations, links
-├── assets/media/         # Avatar and other processed media
-├── layouts/_partials/hooks/head-end/   # Custom <head> injections (e.g. custom CSS)
-├── static/               # Files copied verbatim (e.g. static/uploads/resume.pdf)
-├── publications.bib      # Source bibliography for the publications section
-├── scripts/migrate_pubs.py   # Post-import frontmatter migration (see below)
-├── hugoblox.yaml         # Pinned Hugo version + deploy target
-└── .github/workflows/    # CI: build, deploy, import-publications, upgrade
+├── publications.bib              # The only source of publications
+├── selected-publications.yaml    # BibTeX keys of the three papers shown on the home page
+├── public/                       # Served as-is: favicon, robots.txt, glu-life-quiz/, uploads/resume.pdf
+├── src/
+│   ├── content.config.ts         # Zod schemas for courses, term, profile, service, selected publications
+│   ├── content/courses/          # One YAML file per course
+│   ├── data/
+│   │   ├── term.yaml             # Current term label and its course codes
+│   │   ├── profile.yaml          # Home page hero and profile panel
+│   │   ├── service.yaml          # Home page "Recent service" list
+│   │   ├── site.json             # Name, top-bar links, copyright year
+│   │   ├── legacy-publication-slugs.json   # Old per-paper address -> BibTeX key (never regenerate)
+│   │   └── legacy-static-files.json        # SHA-256 of the 57 quiz files external pages link to
+│   ├── lib/                      # bib parser, course grouping, selected list, structured data (+ tests)
+│   ├── components/               # PublicationEntry, CourseEntry
+│   ├── layouts/Base.astro        # Shared shell: head metadata, top bar, theme, footer
+│   ├── pages/                    # index, publications/, publications/[slug] redirects, courses/, 404, sitemap.xml
+│   ├── assets/portrait.jpg       # Portrait and social card
+│   └── styles/global.css         # Bench tokens and every page's CSS
+├── scripts/                      # check-links.mjs, check-old-addresses.mjs
+├── tests/a11y.spec.ts            # axe through Playwright
+└── .github/workflows/            # checks.yml (PR checks), deploy.yml (Pages)
 ```
 
-### Common edits
-
-- **Home page** (office address, courses, landing blocks): [`content/_index.md`](content/_index.md)
-- **Profile** (name, role, bio, affiliations, social/ORCID links): [`data/authors/me.yaml`](data/authors/me.yaml)
-- **Citation style, theme, footer, SEO**: [`config/_default/params.yaml`](config/_default/params.yaml)
-- **Custom CSS**: add an `.html` partial under
-  [`layouts/_partials/hooks/head-end/`](layouts/_partials/hooks/head-end/) with a
-  scoped `<style>` block (any file in that directory is auto-injected into `<head>`).
+The design contract is in `_bmad-output/design-direction-academic-homepage/DESIGN.md`
+(appearance) and `_bmad-output/website-design-academic-homepage/EXPERIENCE.md`
+(behavior).
 
 ---
 
-## Maintaining publications
+## Common edits
 
-Publications live in `content/publications/<slug>/`, each a page bundle with an
-`index.md` (metadata) and `cite.bib` (BibTeX). The source of truth is the
-root [`publications.bib`](publications.bib).
+### Add or fix a paper
 
-### Workflow: updating from BibTeX
+Edit [`publications.bib`](publications.bib) and nothing else. The Publications
+page, its counts and year range, the home page's "All N publications", and the
+structured data are all built from it. The record's BibTeX key becomes the
+entry's anchor (`/publications/#<key>`), so don't rename a key that has an old
+address in `src/data/legacy-publication-slugs.json`. `pnpm check:addresses`
+fails if one goes missing.
 
-1. **Edit** `publications.bib`.
-2. **Import** to regenerate the Markdown pages with the `academic` converter
-   ([GetRD/academic-file-converter](https://github.com/GetRD/academic-file-converter)):
+### Update the home page's service list
 
-   ```bash
-   # Preview (writes nothing):
-   academic import publications.bib content/publications/ --compact --verbose --dry-run
+Edit [`src/data/service.yaml`](src/data/service.yaml): one item per role, with
+`years` ("2026", "2024–2026", or "2024–now" for a role that continues), `role`,
+and `venue`. The page shows them in the file's order, so keep the newest first.
+Part of a venue can be a link, written as `[text](https://…)`.
 
-   # Add only NEW entries (skips existing folders):
-   academic import publications.bib content/publications/ --compact --verbose
+### Change the home page's selected publications
 
-   # Regenerate ALL entries, including edited ones (overwrites index.md):
-   academic import publications.bib content/publications/ --compact --verbose --overwrite
-   ```
+Edit [`selected-publications.yaml`](selected-publications.yaml): one
+`- id: <BibTeX key>` line per paper. The page sorts them newest first, and a
+key that isn't in the bib fails the build.
 
-   > `--overwrite` clobbers manual edits to `index.md` (abstracts, links, PDF
-   > mirrors) and does **not** delete pages for entries removed from the `.bib` —
-   > delete those folders by hand.
+### Start a new term
 
-3. **Migrate the frontmatter** (required — see next section):
+1. Set `label` and `courses` in [`src/data/term.yaml`](src/data/term.yaml).
+   With no courses, leave `courses:` empty. The home page then says "No courses
+   this term." and the Courses page leaves out the term's group.
+2. Set `canvas` to this term's Canvas address in each current course's file
+   under [`src/content/courses/`](src/content/courses/). The build fails if a
+   current course has no Canvas address.
 
-   ```bash
-   python3 scripts/migrate_pubs.py            # dry run, prints what would change
-   python3 scripts/migrate_pubs.py --write    # apply
-   ```
+### Add a course
 
-4. **Verify** the build is warning-free: `hugo 2>&1 | grep -i warn` (expect no output).
+Add `src/content/courses/<prefix>-<number>.yaml` with `code` ("SENG 401") and
+`title`. `description`, `credits`, `prerequisites`, `canvas` and `screenshots`
+are optional, and the page shows only what a course has. Every screenshot needs
+`alt` text describing the project shown.
 
-### Why `scripts/migrate_pubs.py` is needed
+### Profile, contact links, CV
 
-The `academic` converter emits the **legacy** publication frontmatter format,
-which trips HugoBlox deprecation warnings on every build. HugoBlox tells you to
-run `hugoblox migrate publications`, but **that subcommand does not exist** in
-the current CLI (only `migrate v0.11.0-authors` and `v0.11.0-events` ship). So
-this repo carries its own equivalent.
-
-[`scripts/migrate_pubs.py`](scripts/migrate_pubs.py) rewrites each
-`content/publications/*/index.md`:
-
-| Legacy (from `academic import`) | Migrated (structured) |
-| --- | --- |
-| `publication: '*Journal Name*'` | `publication:`<br>`  name: Journal Name` |
-| `doi: 10.x/y` (top level) | `hugoblox:`<br>`  ids:`<br>`    doi: 10.x/y` |
-| `url_pdf: https://…` | `links:`<br>`- type: pdf`<br>`  url: https://…` |
-
-It uses a real YAML parser (PyYAML), because some `publication` values wrap
-across multiple lines and would be corrupted by line-based `sed` edits. The
-script is **idempotent** — running it on already-migrated files reports
-`WOULD CHANGE 0 files`. It only touches `index.md`; companion `cite.bib`/PDF
-files are left alone.
-
-> The same legacy format is produced by the **Import Publications From Bibtex**
-> GitHub Action (`.github/workflows/import-publications.yml`), which opens a PR
-> on pushes that change `publications.bib`. Run the migration on that branch
-> before merging.
-
-### Hosting a PDF ("PDF mirror")
-
-Because each publication is a page bundle, any file dropped in its folder is
-published alongside it. To self-host a PDF, place e.g. `paper.pdf` in
-`content/publications/<slug>/` and reference it relatively:
-
-```yaml
-links:
-- type: pdf
-  url: paper.pdf      # served from /publications/<slug>/paper.pdf
-```
-
-Only mirror PDFs you have the right to redistribute (author manuscripts, arXiv
-preprints).
+The hero and profile panel are in [`src/data/profile.yaml`](src/data/profile.yaml).
+The name and copyright year are in [`src/data/site.json`](src/data/site.json).
+The site doesn't link to the CV, but external pages do, so it stays at
+`public/uploads/resume.pdf`. Only Lucas replaces it: overwrite the file, keeping
+its address. The checks only require that the file exists there.
 
 ---
 
 ## Building & deploying
 
-Deployment is automated through GitHub Actions (`.github/workflows/`):
-
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `deploy.yml` | push to `main`, or manual | Builds and deploys to **GitHub Pages** |
-| `build.yml` | pull requests to `main`; called by `deploy.yml` | Reusable build job (Node 22 → pnpm install → Hugo extended `--minify` → Pagefind → upload artifact) |
-| `import-publications.yml` | push to `main` touching `publications.bib`, or manual | Runs `academic import` and opens a PR with regenerated pages |
-| `upgrade.yml` | manual / scheduled | Upgrades HugoBlox modules |
+| `checks.yml` | pull requests to `main` and `astro-rebuild`, or manual | Job `site-checks` runs `pnpm check` |
+| `deploy.yml` | push to `main`, or manual | Builds with the official [Astro action](https://github.com/withastro/action) and deploys to GitHub Pages |
 
-**To publish:** commit and push to `main`. `deploy.yml` reads the deploy target
-from [`hugoblox.yaml`](hugoblox.yaml) (`deploy.host: github-pages`), runs the
-build, and publishes via `actions/deploy-pages`. The Hugo version used by CI is
-pinned in the same file (`build.hugo_version`); bump it there to upgrade the
-build toolchain.
-
-To reproduce the CI build locally:
-
-```bash
-pnpm install
-hugo --minify
-pnpm run pagefind
-# output is in ./public
-```
+**To publish:** merge a PR into `main`. GitHub Pages must be set to deploy from
+GitHub Actions (Settings → Pages → Source).
 
 ---
 
-## Upgrading the theme
+## Addresses that must keep working
 
-The theme is a Hugo Module pinned in [`go.mod`](go.mod) / `go.sum`. Update with:
+External pages link to these, so they are fixed:
 
-```bash
-npx hugoblox upgrade          # HugoBlox-aware module upgrade
-# or, directly:
-hugo mod get -u ./...
-hugo mod tidy
-```
-
-After upgrading, run `hugo` and confirm the build is still warning-free before
-committing the updated `go.mod`/`go.sum`.
-
----
-
-## Troubleshooting
-
-- **Deprecation `WARN`s about publications** → run `python3 scripts/migrate_pubs.py --write`.
-- **`@tailwindcss/cli` missing** → `pnpm install` (Hugo ≥ 0.161 needs it).
-- **Search box returns nothing locally** → the index is only built by
-  `pnpm build` / `pnpm pagefind`, not by `hugo server`.
-- **Theme/module errors** → ensure Go is installed and run `hugo mod tidy`.
+- `/glu-life-quiz/<name>` (57 files): never rename, move, or edit them.
+  `pnpm check:addresses` compares their checksums.
+- `/uploads/resume.pdf`: never rename, move, or delete it. Its contents change
+  when Lucas replaces the CV.
+- `/publications/<slug>/` (73 old per-paper addresses): each is generated from
+  `src/data/legacy-publication-slugs.json` and forwards to `/publications/#<key>`.
+- Anything else that isn't a page reaches `/404.html`.

@@ -1,0 +1,42 @@
+---
+// Every course taught, from the course collection: the current term's first with Canvas links,
+// then "Previous courses". The term label and its courses come from src/data/term.yaml.
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CourseEntry from '../../components/CourseEntry.astro';
+import { groupCourses } from '../../lib/courses';
+
+const term = await getEntry('term', 'current');
+if (!term) throw new Error('src/data/term.yaml: current: the current term is missing');
+const courses = (await getCollection('courses')).map((entry) => ({ ...entry.data, file: entry.id }));
+const { current, previous } = groupCourses(courses, term.data.courses);
+---
+<Base
+  title="Courses, Lucas Layman"
+  description="Courses Lucas Layman teaches and has taught at UNC Wilmington, with the catalogue description for each."
+  current="courses"
+>
+  <div class="pagehead">
+    <p class="crumb"><a href="/">Home</a>{' / Courses'}</p>
+    <h1>Courses</h1>
+    <p class="sub">Courses I teach or have taught at UNC Wilmington, with the catalogue description for each. Canvas links appear only for the current term.</p>
+  </div>
+  <div class="listwrap">
+    {current.length > 0 && (
+      <section class="cgroup" aria-labelledby="current-courses">
+        <h2 class="cgroup__h" id="current-courses">{`${term.data.label} courses`}</h2>
+        <ul>
+          {current.map((course) => <CourseEntry course={course} termLabel={term.data.label} />)}
+        </ul>
+      </section>
+    )}
+    {previous.length > 0 && (
+      <section class="cgroup" aria-labelledby="previous-courses">
+        <h2 class="cgroup__h" id="previous-courses">Previous courses</h2>
+        <ul>
+          {previous.map((course) => <CourseEntry course={course} />)}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
