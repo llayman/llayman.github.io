@@ -1,0 +1,6 @@
+# The publications shown on the home page: one `- id: <BibTeX key>` line per paper, keys from
+# publications.bib beside this file. The home page sorts them newest first; a key that is not in
+# the bib fails the build.
+- id: Layman2023
+- id: Layman2020
+- id: Layman2016a

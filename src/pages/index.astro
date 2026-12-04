@@ -1,13 +1,109 @@
 ---
-// Placeholder home page in the shell, so the brand link resolves. Epic-home replaces the content.
+// The home page: hero with contact buttons and the profile panel, this term's courses, and the
+// selected publications. Profile data is src/data/profile.yaml; courses and the term come from
+// the course collections; the selected keys are in selected-publications.yaml beside publications.bib.
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import portrait from '../assets/portrait.jpg';
+import site from '../data/site.json';
+import { parseBib } from '../lib/bib';
+import { groupCourses } from '../lib/courses';
+import { pickSelected } from '../lib/selected';
+import bibText from '../../publications.bib?raw';
+
+const profile = (await getEntry('profile', 'me'))?.data;
+if (!profile) throw new Error('src/data/profile.yaml: me: the profile is missing');
+const term = (await getEntry('term', 'current'))?.data;
+if (!term) throw new Error('src/data/term.yaml: current: the current term is missing');
+const courses = (await getCollection('courses')).map((entry) => ({ ...entry.data, file: entry.id }));
+const { current } = groupCourses(courses, term.courses);
+
+const pubs = parseBib(bibText);
+const selected = pickSelected(pubs, (await getCollection('selected')).map((entry) => entry.id));
+
+const buttons = [
+  { label: 'Google Scholar', href: profile.links.scholar },
+  { label: 'GitHub', href: profile.links.github },
+  { label: 'ORCID', href: profile.links.orcid },
+  { label: 'LinkedIn', href: profile.links.linkedin },
+  { label: 'CV (PDF)', href: site.cv },
+];
+const rows = [
+  { label: 'Role', value: profile.role },
+  { label: 'Dept', value: profile.dept },
+  { label: 'Office', value: [profile.room, profile.mailingAddress].filter(Boolean).join(', ') },
+  { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  { label: 'Also', value: profile.also },
+].filter((row) => row.value);
 ---
 <Base
   title="Lucas Layman, Associate Professor of Computer Science, UNC Wilmington"
   description="Lucas Layman is an Associate Professor in the Department of Computer Science at the University of North Carolina Wilmington. He researches human factors in software engineering and computer security."
   current="home"
 >
-  <div class="pagehead">
-    <h1>Lucas Layman</h1>
-  </div>
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="lbl">{profile.label}</p>
+      <h1 id="name">{site.name}</h1>
+      <p class="lead">{profile.research}</p>
+      <div class="btns">
+        <a class="btn btn--primary" href={`mailto:${profile.email}`}>Email</a>
+        {buttons.map((b) => <a class="btn" href={b.href}>{b.label}</a>)}
+      </div>
+    </div>
+    <aside class="readout" aria-label="Profile summary">
+      <div class="readout__head">
+        <Image src={portrait} alt={`Portrait of ${site.name}`} width={208} />
+        {profile.officeHours && (
+          <div>
+            <p class="lbl">Office hours</p>
+            <p>{profile.officeHours}</p>
+          </div>
+        )}
+      </div>
+      <dl class="kv">
+        {rows.map((row) => (
+          <Fragment>
+            <dt>{row.label}</dt>
+            <dd>{row.href ? <a href={row.href}>{row.value}</a> : row.value}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </aside>
+  </section>
+
+  <section class="sec" aria-labelledby="h-courses">
+    <div class="sec__head"><p class="lbl"><span class="num">01</span> Teaching</p><h2 id="h-courses">Courses this term</h2></div>
+    <div>
+      {current.length > 0 ? (
+        <Fragment>
+          <p class="lbl termline">{term.label}</p>
+          <ul class="rows">
+            {current.map((course) => (
+              <li>
+                <span class="code">{course.code}</span>
+                <span>{course.title}</span>
+                {course.canvas && <a class="lnk" href={course.canvas}>Canvas<span class="vh">{` page for ${course.code}`}</span></a>}
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ) : (
+        <p class="note">No courses this term.</p>
+      )}
+      <a class="more" href="/courses/">All courses</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-pubs">
+    <div class="sec__head"><p class="lbl"><span class="num">02</span> Research</p><h2 id="h-pubs">Selected publications</h2></div>
+    <div>
+      <ul class="publist">
+        {selected.map((pub, i) => <PublicationEntry pub={pub} showYear={i === 0 || selected[i - 1].year !== pub.year} compact />)}
+      </ul>
+      <a class="more" href="/publications/">{`All ${pubs.length} publications`}</a>
+    </div>
+  </section>
 </Base>
