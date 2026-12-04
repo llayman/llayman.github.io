@@ -1,2 +1,9 @@
 code: SENG 315
 title: Mobile Applications Development
+description: >-
+  Concepts and technologies for developing applications on mobile devices, including mobile-platform
+  programming, memory-management, object-oriented paradigms, model-view-controller design,
+  mobile-centric frameworks for networking, multimedia, location-based services, and interface
+  design. Application design, programming, and implementation for a current mobile platform.
+credits: 3
+prerequisites: 'Prerequisite: CSC 331 with a grade of C or higher.'
