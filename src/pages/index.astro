@@ -61,12 +61,9 @@ const rows = [
     <aside class="readout" aria-label="Profile summary">
       <div class="readout__head">
         <Image src={portrait} alt={`Portrait of ${site.name}`} width={208} />
-        {profile.officeHours && (
-          <div>
-            <p class="lbl">Office hours</p>
-            <p>{profile.officeHours}</p>
-          </div>
-        )}
+        <p class="readout__lines">
+          {profile.panelLines.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}
+        </p>
       </div>
       <dl class="kv">
         {rows.map((row) => (

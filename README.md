@@ -107,7 +107,6 @@ key that isn't in the bib fails the build.
 2. Set `canvas` to this term's Canvas address in each current course's file
    under [`src/content/courses/`](src/content/courses/). The build fails if a
    current course has no Canvas address.
-3. Update office hours in [`src/data/profile.yaml`](src/data/profile.yaml).
 
 ### Add a course
 

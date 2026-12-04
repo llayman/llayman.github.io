@@ -47,7 +47,8 @@ const profile = defineCollection({
     research: z.string().min(1),
     email: z.email(),
     links: z.object({ scholar: z.url(), github: z.url(), orcid: z.url(), linkedin: z.url() }),
-    officeHours: optionalText,
+    /** The lines beside the portrait at the top of the profile panel. */
+    panelLines: z.array(z.string().trim().min(1)).min(1),
     role: optionalText,
     dept: optionalText,
     room: optionalText,
