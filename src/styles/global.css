@@ -1,6 +1,6 @@
 /* Bench: tokens, page shell and publication entry.
    Ported from the approved mockup (_bmad-output/design-direction-academic-homepage/mockups/bench-3.css);
-   DESIGN.md is the token source. Home, courses, search and chip styles join with their stories. */
+   DESIGN.md is the token source. Home and courses styles join with their stories. */
 
 /* ── tokens ── */
 /* Light is the default and the print theme. Dark applies on screen when the system asks
@@ -39,6 +39,8 @@ a { color: inherit; }
 :where(ul) { list-style: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+/* Components below set display, which would override the hidden attribute. */
+[hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -75,11 +77,20 @@ html:not(.js) .themebtn { display: none; }
 
 /* ── publication list ── */
 .listwrap { padding-bottom: 48px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; min-height: 40px; padding: 0 12px;
+  background: none; color: var(--mute); border: 1px solid var(--ctl); border-radius: var(--radius); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.statusline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-bottom: 6px; }
+#pub-status { font: 400 13px/1.5 var(--mono); color: var(--mute); }
+/* The list carries the bottom rule, so the last visible entry keeps it while chips hide others. */
+.publist { border-bottom: 1px solid var(--rule); }
+/* Chips and the count need script, so they are not shown without it. */
+html:not(.js) :is(.chips, .statusline) { display: none; }
 
 /* ── publication entry ── */
 .pub { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule);
   scroll-margin-top: 16px; overflow-wrap: anywhere; }
-.pub:last-child { border-bottom: 1px solid var(--rule); }
 .pub__yr { font: 500 14px/1.7 var(--mono); color: var(--mute); }
 .pub__t { font: 500 17px/1.4 var(--sans); max-width: 46em; }
 .pub__m { font-size: 15px; margin-top: 4px; }
@@ -91,6 +102,11 @@ html:not(.js) .themebtn { display: none; }
 .pub__abs { margin-top: 8px; font-size: 15px; }
 .pub__abs summary { font: 500 13px/1 var(--mono); color: var(--accent); cursor: pointer; min-height: 24px; display: inline-flex; align-items: center; }
 .pub__abs p { margin-top: 8px; color: var(--mute); max-width: 68ch; }
+/* The record shown for copying by hand when the clipboard is blocked: mono-data on a surface box. */
+.bibbox { font: 500 14px/1.7 var(--mono); color: var(--ink); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); margin: 8px 0 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+/* Copy BibTeX needs script, so it is not shown without it. */
+html:not(.js) .copy { display: none; }
 
 /* ── footer ── */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 0 28px;
@@ -101,13 +117,13 @@ html:not(.js) .themebtn { display: none; }
 @media (max-width: 760px) {
   .wrap { padding: 0 20px; }
   .top { padding: 6px 0; }
-  .lnk, .pub__abs summary, .foot a, .crumb a, .themebtn { min-height: 44px; }
+  .lnk, .chip, .pub__abs summary, .foot a, .crumb a, .themebtn { min-height: 44px; }
   .pub { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .pagehead { padding: 32px 0 20px; }
 }
 
 /* ── print: plain text in the light theme ── */
 @media print {
-  .skip, .themebtn { display: none; }
+  .skip, .themebtn, .copy, .chips, .statusline { display: none; }
   .nav a[aria-current] { box-shadow: none; }
 }

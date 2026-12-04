@@ -43,10 +43,10 @@ references = [
 [[entry]]
 id = 3
 type = "story"
-title = "Researchers search, filter, and copy BibTeX on the Publications page"
-description = "Live search, type chips, the status line, the empty-search box, and Copy BibTeX work on the full list from story 2, and disappear cleanly when script is off."
-verify = "Type a co-author's name: the list narrows and the status line updates. Pick the Journal chip: only journal articles remain, and the chip totals do not change. A nonsense query shows the empty box, and Clear search restores the list with focus in the field. Copy BibTeX pastes the record exactly as in publications.bib; with clipboard permission denied in the browser's site settings it reads Copy failed and shows the record. With script off, none of these controls appear."
-covers = ["R2", "R3", "R4"] # R4 part: search, chips, count text and Copy BibTeX are hidden without script
+title = "Researchers filter and copy BibTeX on the Publications page"
+description = "Type chips, the status line, and Copy BibTeX work on the full list from story 2, and disappear cleanly when script is off. There is no search field."
+verify = "Pick the Journal chip: only journal articles remain, the status line updates, and the chip totals do not change. Copy BibTeX pastes the record exactly as in publications.bib; with clipboard permission denied in the browser's site settings it reads Copy failed and shows the record. With script off, none of these controls appear."
+covers = ["R2", "R3", "R4"] # R4 part: chips, count text and Copy BibTeX are hidden without script
 after = [2]
 hitl = false
 risk = "low"

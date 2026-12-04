@@ -1,7 +1,7 @@
 ---
 id: 3
 type: story
-title: "Researchers search, filter, and copy BibTeX on the Publications page"
+title: "Researchers filter and copy BibTeX on the Publications page"
 parent: epic-publications
 covers: [R2, R3, R4]
 after: [2]
@@ -10,35 +10,28 @@ hitl: false
 risk: low
 ---
 
-# Researchers search, filter, and copy BibTeX on the Publications page
+# Researchers filter and copy BibTeX on the Publications page
 
 ## Description
 
-Live search, type chips, the status line, the empty-search box, and Copy BibTeX work on the full list from story 2, and disappear cleanly when script is off.
+Type chips, the status line, and Copy BibTeX work on the full list from story 2, and disappear cleanly when script is off. There is no search field.
 
 ## Requirements
 
-1. **Live search** (R2)
-   **Given** the full list
-   **When** a visitor types a co-author's name, a venue word, or a year
-   **Then** the list narrows as they type, matching title, authors, venue, and year without regard to case, with no submit button
-   **And** the status line reads "Showing N of M." and is announced through `role="status"`
+1. **Live search**: dropped (2026-12-04, Lucas). There is no search field; see Notes.
 
 2. **Type chips** (R2)
    **Given** chips All, Conference, Journal, and Software & other with totals computed from the bib
-   **When** a visitor selects Journal, then types a search
-   **Then** only journal articles matching the search remain, exactly one chip has `aria-pressed="true"`, and the chip totals do not change
+   **When** a visitor selects Journal
+   **Then** only journal articles remain, exactly one chip has `aria-pressed="true"`, and the chip totals do not change
+   **And** the status line reads "Showing N of M." and is announced through `role="status"`
 
-3. **No matches** (R2)
-   **Given** a search or chip with no matching entries
-   **When** the list empties
-   **Then** a dashed box shows "No publications match that search. Try an author name, a venue, or a year." with a "Clear search" button, and the status line reads "No publications match."
-   **And** Clear search empties the field, selects All, and returns focus to the field
+3. **No matches**: dropped (2026-12-04, Lucas). With no search field the list can't empty: a type with no records gets no chip.
 
 4. **Arriving at an anchor** (R2)
    **Given** a visitor opening `/publications/#<key>`
    **When** the page loads
-   **Then** All is selected and the search is empty, so the entry is visible
+   **Then** All is selected, so the entry is visible
 
 5. **Copy BibTeX** (R3)
    **Given** any entry
@@ -53,12 +46,12 @@ Live search, type chips, the status line, the empty-search box, and Copy BibTeX 
 7. **Script off** (R4)
    **Given** script disabled
    **When** the page loads
-   **Then** search, chips, the status line's count text, and Copy BibTeX are not shown, and the list is complete
+   **Then** chips, the status line's count text, and Copy BibTeX are not shown, and the list is complete
 
 8. **No shortcuts, big enough targets** (R2, C2)
    **Given** the page at 390px wide
    **When** a visitor uses keyboard and touch
-   **Then** no single key moves focus, and the search field, chips, and buttons are at least 44px tall
+   **Then** no single key moves focus, and chips and buttons are at least 44px tall
 
 ## Boundaries
 
@@ -82,3 +75,5 @@ Live search, type chips, the status line, the empty-search box, and Copy BibTeX 
 - Decision (2026-12-03, Lucas): criteria drafted without a per-story review; Lucas iterates on them as the work goes.
 - When Copy BibTeX lands, add its clause to the /publications/ description that story 2 computes in src/pages/publications/index.astro (now: "N entries from Y1 to Y2. DOI, arXiv and abstract links appear where the record has them.").
 - Decision (2026-12-03, Lucas): no `publications.bib` download. The page has no download link and the site does not serve `/publications.bib`; Copy BibTeX on each entry is the citation path. Story 1.3 builds the status line with the count only.
+- Decision (2026-12-04, Lucas): no search field. Visitors use the browser's own find, and the site has no text input. The type chips are the only filter. Requirements 1 and 3 are dropped, and 2, 4, 7 and 8 lose their search parts. The numbers are kept so the plan and PR #24 still line up.
+- Decision (2026-12-04, Lucas): with script off, Copy BibTeX is hidden, and the page description still says every entry has BibTeX you can copy. That mismatch is accepted.
