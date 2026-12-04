@@ -12,3 +12,6 @@
 - source_plan: `_bmad-output/initiative-astro-homepage/tickets/epic-build-checks/tickets/story-pull-requests-fail-when-a-type-link-or-accessibility-check-b-plan.md`
   summary: AGENTS.md "Running and verifying" still says "Verify with `pnpm build`" right above the new `pnpm check` bullet; reword it so `pnpm check` is the one verification command.
   evidence: AGENTS.md:22-23 after story 2.1 give two verification commands; an agent following the first skips the type, link and axe checks. Natural home is Follow-up 4 (rewrite the guides) or the cutover story 5.2.
+- source_plan: `_bmad-output/initiative-astro-homepage/tickets/epic-courses/tickets/story-students-see-every-course-taught-on-the-courses-page-plan.md`
+  summary: Eight courses (SENG 201, 315, 351, 401, 459 and CSC 231, 242, 550) have no catalogue description or prerequisites, and SENG 315 and 351 have no credit hours; paste them from the UNCW catalogue into `src/content/courses/<code>.yaml`.
+  evidence: catalogue.uncw.edu returns HTTP 403 to automated fetches. Titles and credits came from UNCW's program pages and the CSC 550 course page. The page shows only the fields a course has, so the entries render with code and title alone until filled. CSC 242's title follows the program page's wording and may differ from the catalogue's.

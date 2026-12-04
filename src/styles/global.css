@@ -1,6 +1,6 @@
-/* Bench: tokens, page shell and publication entry.
+/* Bench: tokens, page shell, publication entry and courses page.
    Ported from the approved mockup (_bmad-output/design-direction-academic-homepage/mockups/bench-3.css);
-   DESIGN.md is the token source. Home and courses styles join with their stories. */
+   DESIGN.md is the token source. Home styles join with their story. */
 
 /* ── tokens ── */
 /* Light is the default and the print theme. Dark applies on screen when the system asks
@@ -108,6 +108,28 @@ html:not(.js) :is(.chips, .statusline) { display: none; }
 /* Copy BibTeX needs script, so it is not shown without it. */
 html:not(.js) .copy { display: none; }
 
+/* ── label ── */
+.lbl { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+/* ── courses page ── */
+.cgroup + .cgroup { margin-top: 40px; }
+.cgroup__h { font: 600 22px/1.2 var(--sans); letter-spacing: -.01em; margin-bottom: 14px; }
+.cgroup ul { border-bottom: 1px solid var(--rule); }
+/* The heading holds code and title; it spans both columns so the code keeps its left column. */
+.course { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; border-top: 1px solid var(--rule);
+  scroll-margin-top: 16px; overflow-wrap: anywhere; }
+.course__h { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; font-weight: 500; }
+.course .code { font: 500 14px/1.9 var(--mono); color: var(--accent); }
+.course__t { font: 500 19px/1.35 var(--sans); }
+.course__body { grid-column: 2; }
+.course .desc { color: var(--mute); max-width: 68ch; margin-top: 6px; font-size: 15px; }
+.course .req { font: 400 13px/1.6 var(--mono); color: var(--mute); max-width: 68ch; margin-top: 8px; }
+.course .lnk { margin-top: 10px; }
+.shots { margin-top: 18px; }
+.shots ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; max-width: 640px; border: 0; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+  border: 1px solid var(--rule); border-radius: var(--radius); }
+
 /* ── footer ── */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 0 28px;
   border-top: 1px solid var(--rule); font: 400 13px/1.6 var(--mono); color: var(--mute); }
@@ -119,6 +141,10 @@ html:not(.js) .copy { display: none; }
   .top { padding: 6px 0; }
   .lnk, .chip, .pub__abs summary, .foot a, .crumb a, .themebtn { min-height: 44px; }
   .pub { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .course { grid-template-columns: minmax(0, 1fr); }
+  .course__h { grid-template-columns: minmax(0, 1fr); }
+  .course__body { grid-column: 1; }
+  .shots ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pagehead { padding: 32px 0 20px; }
 }
 
