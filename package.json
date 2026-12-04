@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "check": "pnpm run check:types && pnpm run build && pnpm run check:links && pnpm run check:a11y",
     "check:types": "astro check",
-    "check:links": "linkinator \"**/*.html\"",
+    "check:links": "node scripts/check-links.mjs",
     "check:a11y": "playwright test",
     "lint": "echo 'TODO: add lint script'",
     "pagefind": "pagefind --site dist"
