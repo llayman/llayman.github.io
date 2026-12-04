@@ -156,7 +156,7 @@ How one `publications.bib` record becomes one entry. Lucas agreed to the link-la
 | State | Where | Treatment |
 |---|---|---|
 | First load | All pages | All content is in the HTML. Text shows at once in the system fallback font and swaps to Plex when it arrives. The theme is applied before first paint, so a dark-theme visitor never sees a light flash. |
-| Script off or failed | Publications | The full list, every link, and the abstract toggles all work. Chips, the count text, and Copy BibTeX are not shown, because they would do nothing. `[ASSUMPTION: hiding them.]` |
+| Script off or failed | Publications | The full list, every link, and the abstract toggles all work. Chips, the count text, and Copy BibTeX are not shown, because they would do nothing. The page description still says every entry has BibTeX you can copy (Decision 2026-12-04, Lucas: accepted). |
 | Script off or failed | All pages | The theme follows the system setting. The theme button is not shown. `[ASSUMPTION]` |
 | Type with no records | Publications | That type gets no chip, so no chip ever empties the list and there is no empty-list state. |
 | No courses this term | Home | The term label and rows are replaced by "No courses this term." in a dashed box. The "All courses" link stays. |
